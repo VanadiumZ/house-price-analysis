@@ -1,6 +1,6 @@
 # CODEX_TASKS.md — incremental execution backlog
 
-The four registered listings snapshots passed E0 and were analyzed. See the Chinese execution record and release audit for the observed evidence. The four-city cache replay verified 149 artifact hashes. P0-07 awaits a GitHub remote, and P5-03–06 await two independent human annotations and adjudication.
+The four registered listings snapshots passed E0 and were analyzed. See the Chinese execution record and release audit for the observed evidence. The four-city cache replay verified 149 artifact hashes. The user-authorized AI-assisted E6 path completed P5-03–06 and passed a separate audit. A human reference set remains a separate validation option. P0-07 still awaits a GitHub remote.
 
 ## Phase 0 — project bootstrap, high priority
 
@@ -47,12 +47,14 @@ The four registered listings snapshots passed E0 and were analyzed. See the Chin
 
 ## Phase 5 — NLP E6 [recommended]
 
+Execution used independent blinded AI coding and adjudication under D013. Results are exploratory and preserve the original human-reference option.
+
 - [x] P5-01 Language detection plus recent-review cleaning, privacy-preserving review identifiers.
 - [x] P5-02 Write `docs/nlp_label_guide.md` with positive/negative multi-label themes, denial/negation examples.
-- [ ] P5-03 Sample S/P-balanced annotated items; double-code subset, reconcile, report label distribution and agreement.
-- [ ] P5-04 Establish English rule/VADER and TF-IDF + classifier baseline; strict host-disjoint validation.
-- [ ] P5-05 Report per-label precision/recall/F1; only deploy validated classifiers; aggregate topics to listing level.
-- [ ] P5-06 Estimate adjusted complaint-topic differences and illustrate without disclosing identifiable raw quotations.
+- [x] P5-03 Sample S/P-balanced annotated items; double-code subset, reconcile, report label distribution and agreement.
+- [x] P5-04 Establish English rule/VADER and TF-IDF + classifier baseline; strict host-disjoint validation.
+- [x] P5-05 Report per-label precision/recall/F1; only deploy validated classifiers; aggregate topics to listing level.
+- [x] P5-06 Estimate adjusted complaint-topic differences and illustrate without disclosing identifiable raw quotations.
 
 ## Phase 6 — cross city E10, ML E9 and conditional choice E7
 

@@ -6,6 +6,9 @@ import html
 import json
 import re
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
+from functools import partial
 from importlib.metadata import version
 from pathlib import Path
 
@@ -67,7 +70,7 @@ def rule_label(text: str, label: str) -> bool:
 
 
 def review_batches(path: Path, listings: pd.DataFrame, secret: bytes, config: dict, *,
-                   detect_language: bool = True):
+                   detect_language: bool = True, language_executor=None):
     listing = listings.set_index("listing_id")[
         ["host_id", "host_scale", "review_scores_rating", "snapshot_date"]
     ]
@@ -91,11 +94,19 @@ def review_batches(path: Path, listings: pd.DataFrame, secret: bytes, config: di
             ).hexdigest()
             rows.append({"review_key": identifier, "listing_id": row.listing_id,
                          "host_id": row.host_id, "host_scale": row.host_scale, "text": text,
-                         "language": language(text, seed) if detect_language else None, "length": len(text),
+                         "length": len(text),
                          "age_days": (pd.Timestamp(row.snapshot_date) - row.date).days,
                          "listing_rating": row.review_scores_rating})
         if rows:
-            yield pd.DataFrame(rows)
+            frame = pd.DataFrame(rows)
+            if not detect_language:
+                frame["language"] = None
+            elif language_executor is None:
+                frame["language"] = [language(text, seed) for text in frame.text]
+            else:
+                detect = partial(language, seed=seed)
+                frame["language"] = list(language_executor.map(detect, frame.text, chunksize=64))
+            yield frame
 
 
 def _paths(root: Path, run: str, city: str, key_file: Path):
@@ -197,7 +208,11 @@ def _labels(path: Path) -> pd.DataFrame:
 
 
 def evaluate(root: Path, run: str, city: str, key_file: Path, config: dict, labels_path: Path,
-             coder_a: Path, coder_b: Path):
+             coder_a: Path, coder_b: Path, *, annotation_source: str = "human", language_workers: int = 1):
+    if annotation_source not in ("human", "ai_assisted"):
+        raise ValueError(f"Unknown annotation source: {annotation_source}")
+    if language_workers < 1:
+        raise ValueError("Language workers must be at least 1")
     path, listings, secret = _paths(root, run, city, key_file)
     private = root / "data/interim" / run / city
     indexed = pd.read_csv(private / "annotation_index_private.csv", dtype=str).set_index("review_key")
@@ -209,7 +224,7 @@ def evaluate(root: Path, run: str, city: str, key_file: Path, config: dict, labe
     if len(a) < 2 or set(a.index) != expected or not expected <= set(labels.index):
         raise ValueError("Both independent coders must complete the designated double-code sample")
     data = indexed.join(labels, validate="one_to_one")
-    # Verify selected keys against the Silver corpus before joining human labels.
+    # Verify selected keys against the Silver corpus before evaluating annotation labels.
     unverified = set(indexed.index)
     for batch in review_batches(path, listings, secret, config, detect_language=False):
         seen = sorted(unverified.intersection(batch.review_key))
@@ -245,50 +260,79 @@ def evaluate(root: Path, run: str, city: str, key_file: Path, config: dict, labe
             )
             support = int(testing[label].sum())
             agreement = a[label].eq(b[label]).mean()
-            passed = (
-                min(support, len(testing) - support) >= policy["minimum_validation_class"]
-                and precision >= policy["minimum_precision"] and f1 >= policy["minimum_f1"]
-                and agreement >= policy["minimum_coder_agreement"]
-            )
+            gates = {
+                "validation_class_support": min(support, len(testing) - support)
+                >= policy["minimum_validation_class"],
+                "precision": precision >= policy["minimum_precision"],
+                "F1": f1 >= policy["minimum_f1"],
+                "coder_agreement": agreement >= policy["minimum_coder_agreement"],
+            }
+            failed_gates = [name for name, meets_gate in gates.items() if not meets_gate]
+            passed = not failed_gates
             kappa = cohen_kappa_score(a[label], b[label]) if pd.concat([a[label], b[label]]).nunique() > 1 else None
             metrics.append({
-                "label": label, "model": name, "precision": precision, "recall": recall, "F1": f1,
-                "validation_positives": support, "validation_N": len(test), "training_N": len(train),
+                "label": label, "model": name, "annotation_source": annotation_source,
+                "precision": precision, "recall": recall, "F1": f1,
+                "validation_negatives": len(test) - support, "validation_positives": support, "validation_N": len(test), "training_N": len(train),
                 "validation_hosts": testing.host_id.nunique(), "training_hosts": training.host_id.nunique(),
                 "double_coded_N": len(a), "agreement": agreement, "kappa": kappa,
-                "label_positive_total": data[label].sum(), "passes": passed, "threshold": .5,
+                "coder_a_positive": int(a[label].sum()), "coder_b_positive": int(b[label].sum()),
+                "double_coded_both_positive": int((a[label].eq(1) & b[label].eq(1)).sum()),
+                "label_positive_total": data[label].sum(), "passes": passed,
+                "failed_gates": ", ".join(failed_gates), "threshold": .5,
             })
             # Prefer the fixed rule when it validates. The holdout remains separate from fitting.
             if passed and label not in models:
                 models[label] = model if name == "TF-IDF logistic" else None
     label_hashes = [file_sha256(file) for file in (labels_path, coder_a, coder_b)]
-    evaluation_id = hashlib.sha256("".join(label_hashes).encode()).hexdigest()[:20]
+    identity = {
+        "annotations_sha256": label_hashes, "annotation_source": annotation_source,
+        "analysis_sha256": file_sha256(root / "config/analysis.yml"),
+        "nlp_code_sha256": file_sha256(Path(__file__)),
+    }
+    evaluation_id = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
     destination = root / "reports/runs" / run / "nlp" / city / evaluation_id
     if (destination / "run_manifest.json").is_file():
         return destination
     with run_output(destination) as output:
         write_csv(output / "nlp_eval.csv", pd.DataFrame(metrics))
+        by_group = data.groupby("host_scale")[list(PATTERNS)]
+        positives = by_group.sum().reset_index()
+        sample_summary = positives.melt(id_vars="host_scale", var_name="label", value_name="positive_N")
+        group_sizes = data.groupby("host_scale").size()
+        sample_summary["sample_N"] = sample_summary.host_scale.map(group_sizes)
+        sample_summary["sample_share"] = sample_summary.positive_N / sample_summary.sample_N
+        write_csv(output / "adjudicated_sample.csv", sample_summary.assign(annotation_source=annotation_source))
         write_csv(private / f"holdout_{evaluation_id}_private.csv",
                   data.assign(split=np.where(data.index.isin(testing.index), "test", "train"))
                   .reset_index()[["review_key", "split"]])
         if models:
-            _score_topics(path, listings, secret, config, vectorizer, models, output, private,
-                          evaluation_id)
+            executor = ProcessPoolExecutor(max_workers=language_workers) if language_workers > 1 else nullcontext()
+            with executor as language_executor:
+                _score_topics(path, listings, secret, config, vectorizer, models, output, private,
+                              evaluation_id, annotation_source, language_executor)
+        status = "validated_topics" if models else "exploratory_only"
+        if annotation_source == "ai_assisted":
+            status = "exploratory_ai_assisted"
         write_json(output / "nlp_eval.json", {
-            "status": "validated_topics" if models else "exploratory_only",
+            **identity, "status": status,
             "deployed_models": {label: "rules" if model is None else "TF-IDF logistic"
                                 for label, model in models.items()},
-            "annotations_sha256": label_hashes, "sklearn_version": version("scikit-learn"),
-            "languages": policy["language_priority"],
+            "sklearn_version": version("scikit-learn"),
+            "languages": policy["language_priority"], "language_workers": language_workers,
         })
-        write_json(output / "run_manifest.json", {"run_id": run, "evaluation_id": evaluation_id,
-                                                  "city": city, "label_sha256": label_hashes})
+        artifacts = {item.name: file_sha256(item) for item in sorted(output.iterdir()) if item.is_file()}
+        write_json(output / "run_manifest.json", {
+            **identity, "run_id": run, "evaluation_id": evaluation_id, "city": city,
+            "artifacts": artifacts,
+        })
     return destination
 
 
-def _score_topics(path, listings, secret, config, vectorizer, models, output, private, evaluation_id):
+def _score_topics(path, listings, secret, config, vectorizer, models, output, private,
+                  evaluation_id, annotation_source, language_executor):
     totals = []
-    for reviews in review_batches(path, listings, secret, config):
+    for reviews in review_batches(path, listings, secret, config, language_executor=language_executor):
         reviews = reviews.loc[reviews.language.isin(config["reviews"]["language_priority"])].copy()
         if reviews.empty:
             continue
@@ -326,7 +370,8 @@ def _score_topics(path, listings, secret, config, vectorizer, models, output, pr
             row.update(status="failed", error=str(error))
         rows.append(row)
     city, snapshot = listings.city.iloc[0], listings.snapshot_date.iloc[0]
-    results = pd.DataFrame(rows).assign(city=city, snapshot_date=snapshot)
+    results = pd.DataFrame(rows).assign(city=city, snapshot_date=snapshot,
+                                        annotation_source=annotation_source)
     write_csv(output / "topic_differences.csv", results)
     successful = results.loc[results.status.eq("ok")].copy()
     if not successful.empty:
@@ -336,6 +381,7 @@ def _score_topics(path, listings, secret, config, vectorizer, models, output, pr
             successful[f"display_{name}"] = 100 * successful[name]
         successful["display_unit"] = "percentage points"
         manifest = json.loads((path.parents[1] / "run_manifest.json").read_text())
+        title = "AI-assisted review themes (exploratory)" if annotation_source == "ai_assisted" else "Validated public-review themes"
         forest(successful.assign(plot_label=successful.outcome), output / "topics.png",
-               f"{city} · validated public-review themes", manifest["source_label"],
+               f"{city} · {title}", manifest["source_label"],
                config["statistics"]["ci_level"])

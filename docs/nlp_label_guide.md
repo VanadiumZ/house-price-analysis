@@ -43,3 +43,25 @@ uv run --extra nlp airbnbstudy nlp-evaluate --run-id 171e72c3708d8d68fb17 \
 ```
 
 文件收齐后，验证先核对语料指纹和标识，再做房东隔离验证、人工一致性统计和各标签阈值检查。通过门槛的标签才能进入主题比较。当前三份人工文件尚未提交。 [抽样统计](../reports/runs/171e72c3708d8d68fb17/nlp/sydney/annotation_design.json)
+
+## 已完成的 AI 辅助运行与调整入口
+
+经用户授权，复用原有盲标抽样，但由两个独立的 AI 上下文编码，主代理仲裁。结果作为探索性文本证据。人工参照评估仍使用上面的默认 CLI 和独立的标签文件。
+
+AI 版本的私有文件位于 `data/interim/171e72c3708d8d68fb17/sydney/agent_annotation/`。原始标注和裁决记录分别保存在 `labels_a.tsv`、`labels_b.tsv` 和 `verdicts.tsv`；`assembly_manifest.json` 记录这三份输入的哈希。所有逐条文本、键和标签留在本地忽略目录。逐标签的公开计数和验证结果只含汇总数字。
+
+微调裁决时可编辑 `verdicts.tsv`，保留行号、最终主题列和裁决理由三个字段。涉及两人已经一致的标签时，可直接编辑私有 `reconciled.csv`，并把调整理由保留在私有记录中。改变标签文件会生成新的评估运行 ID。
+
+```bash
+private=data/interim/171e72c3708d8d68fb17/sydney
+labels="$private/agent_annotation"
+uv run --extra nlp python scripts/assemble_review_annotations.py "$private" --adjudicate
+uv run --extra nlp airbnbstudy nlp-evaluate --run-id 171e72c3708d8d68fb17 \
+  --city sydney --key-file data/interim/nlp-sydney-secret \
+  --labels "$labels/reconciled.csv" --coder-a "$labels/coder_a.csv" --coder-b "$labels/coder_b.csv" \
+  --annotation-source ai_assisted --language-workers 6
+uv run --extra nlp python scripts/audit_agent_review_release.py \
+  reports/runs/171e72c3708d8d68fb17/nlp/sydney/e0013ab707f9564c9819
+```
+
+如直接编辑最终标签表，跳过重建裁决表的第一条 Python 命令，以保留手动改动。使用实际输出路径审计修改后的新运行。 [验证及组间差异](../reports/shared/悉尼评论文本分析.md)

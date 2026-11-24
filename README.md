@@ -9,6 +9,7 @@
 - [成员 A 挂牌价、价值和沟通](reports/member_A/分析报告.md)
 - [成员 B 清洁、入住、准确度和公开低分](reports/member_B/分析报告.md)
 - [共享研究报告、数据与方法](reports/shared/研究报告.md)
+- [悉尼评论文本分析，AI 辅助标注](reports/shared/悉尼评论文本分析.md)
 
 - [中文执行记录](docs/执行记录.md)
 - [城市选择与冻结](docs/city_selection.md)

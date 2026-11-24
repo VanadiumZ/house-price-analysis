@@ -40,7 +40,7 @@ def _parser() -> argparse.ArgumentParser:
     qa.add_argument("--recompute", action="store_true", help="Rebuild in scratch and compare all hashes")
     for command, help_text in (
         ("nlp-prepare", "Create private blinded annotation sheets and aggregate language counts"),
-        ("nlp-evaluate", "Validate manually reconciled labels and estimate validated topics"),
+        ("nlp-evaluate", "Evaluate reconciled labels and estimate qualifying topics"),
     ):
         entry = commands.add_parser(command, help=help_text)
         entry.add_argument("--run-id", required=True)
@@ -49,6 +49,8 @@ def _parser() -> argparse.ArgumentParser:
         if command == "nlp-evaluate":
             for name in ("--labels", "--coder-a", "--coder-b"):
                 entry.add_argument(name, type=Path, required=True)
+            entry.add_argument("--annotation-source", choices=("human", "ai_assisted"), default="human")
+            entry.add_argument("--language-workers", type=int, default=1)
         else:
             entry.add_argument("--vader-lexicon", type=Path, help="Optional local VADER resource")
     return parser
@@ -83,7 +85,8 @@ def _execute(args, root: Path):
         parameters = (root, args.run_id, args.city, args.key_file, current)
         if command == "nlp-prepare":
             return prepare(*parameters, args.vader_lexicon)
-        return evaluate(*parameters, args.labels, args.coder_a, args.coder_b)
+        return evaluate(*parameters, args.labels, args.coder_a, args.coder_b,
+                        annotation_source=args.annotation_source, language_workers=args.language_workers)
 
     from .pipeline import audit_core, run_study, select_cities, verify_run
 

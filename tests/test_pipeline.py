@@ -157,9 +157,14 @@ def test_synthetic_cli_all_phases(synthetic_root):
     double.to_csv(sheets / "coder_a.csv", index=False)
     double.to_csv(sheets / "coder_b.csv", index=False)
     nlp = Path(cli(root, "nlp-evaluate", *command, "--labels", str(sheets / "reconciled.csv"),
-                   "--coder-a", str(sheets / "coder_a.csv"), "--coder-b", str(sheets / "coder_b.csv")))
+                   "--coder-a", str(sheets / "coder_a.csv"), "--coder-b", str(sheets / "coder_b.csv"),
+                   "--annotation-source", "ai_assisted", "--language-workers", "2"))
     result = json.loads((nlp / "nlp_eval.json").read_text())
+    assert result["status"] == "exploratory_ai_assisted"
+    assert result["annotation_source"] == "ai_assisted"
     assert list(result["deployed_models"]) == ["dirty_room"]
+    sample = pd.read_csv(nlp / "adjudicated_sample.csv")
+    assert set(sample.host_scale) == {"P", "S"} and len(sample) == 2 * len(PATTERNS)
     assert (nlp / "topic_differences.csv").is_file()
     assert "text" not in pd.read_csv(nlp / "nlp_eval.csv").columns
 
