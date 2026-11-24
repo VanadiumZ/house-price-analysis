@@ -1,0 +1,32 @@
+random_seed: 20261121
+main_population:
+  room_type: 'Entire home/apt'
+  max_minimum_nights: 3
+host_scale:
+  single_min: 1
+  single_max: 1
+  medium_min: 2
+  medium_max: 4
+  professional_min: 5
+ratings:
+  low_score_thresholds: [4.5, 4.7, 4.8]
+  core_a: [review_scores_communication, review_scores_value]
+  core_b: [review_scores_cleanliness, review_scores_checkin, review_scores_accuracy]
+reviews:
+  lookback_days: 365
+  language_priority: [en]
+  annotation_per_arm: 175
+  minimum_validation_class: 10
+  minimum_precision: 0.70
+  minimum_f1: 0.60
+  minimum_coder_agreement: 0.70
+quality_gates:
+  min_listings_per_arm: 100
+  min_hosts_per_arm: 30
+  min_outcome_observed_share_per_arm: 0.25
+  target_smd_abs_max: 0.1
+  target_effective_sample_size_per_arm: 80
+statistics:
+  cluster_key: 'city:host_id'
+  ci_level: 0.95
+  multiple_testing: 'benjamini-hochberg'

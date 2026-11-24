@@ -1,0 +1,59 @@
+# Source URLs copied from direct links on Inside Airbnb official page, checked 2026-11-21.
+# These are link-level checks, not assertions that a full download or CSV audit succeeded.
+cities:
+  london:
+    display_name: London
+    snapshot_date: '2026-09-17'
+    currency: GBP
+    tier: core
+    files:
+      listings: 'https://data.insideairbnb.com/united-kingdom/england/london/2026-09-17/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/united-kingdom/england/london/2026-09-17/data/reviews.csv.gz'
+  sydney:
+    display_name: Sydney
+    snapshot_date: '2026-09-16'
+    currency: AUD
+    tier: core
+    files:
+      listings: 'https://data.insideairbnb.com/australia/nsw/sydney/2026-09-16/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/australia/nsw/sydney/2026-09-16/data/reviews.csv.gz'
+  bangkok:
+    display_name: Bangkok
+    snapshot_date: '2026-09-22'
+    currency: THB
+    tier: core
+    files:
+      listings: 'https://data.insideairbnb.com/thailand/central-thailand/bangkok/2026-09-22/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/thailand/central-thailand/bangkok/2026-09-22/data/reviews.csv.gz'
+  tokyo:
+    display_name: Tokyo
+    snapshot_date: '2026-09-25'
+    currency: JPY
+    tier: core
+    files:
+      listings: 'https://data.insideairbnb.com/japan/kant%C5%8D/tokyo/2026-09-25/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/japan/kant%C5%8D/tokyo/2026-09-25/data/reviews.csv.gz'
+  paris:
+    display_name: Paris
+    snapshot_date: '2026-09-16'
+    currency: EUR
+    tier: backup
+    files:
+      listings: 'https://data.insideairbnb.com/france/ile-de-france/paris/2026-09-16/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/france/ile-de-france/paris/2026-09-16/data/reviews.csv.gz'
+  taipei:
+    display_name: Taipei
+    snapshot_date: '2026-09-28'
+    currency: TWD
+    tier: backup
+    files:
+      listings: 'https://data.insideairbnb.com/taiwan/northern-taiwan/taipei/2026-09-28/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/taiwan/northern-taiwan/taipei/2026-09-28/data/reviews.csv.gz'
+  los_angeles:
+    display_name: Los Angeles
+    snapshot_date: '2026-09-14'
+    currency: USD
+    tier: backup
+    files:
+      listings: 'https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/data/listings.csv.gz'
+      reviews: 'https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/data/reviews.csv.gz'

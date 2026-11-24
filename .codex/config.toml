@@ -1,0 +1,6 @@
+# Project-level defaults read by Codex only when this repository is trusted.
+# Explicit approval is appropriate for external downloads and dependency changes.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "cached"
+model_reasoning_effort = "high"

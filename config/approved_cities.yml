@@ -1,0 +1,54 @@
+cities:
+  sydney:
+    role: primary
+    analysis_sha256: c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35
+    listings_sha256: 06bbd629fbe93d9da1f2163e82d584a58738a53d7897d5c081f665aadc4e3c55
+    outcomes:
+    - price
+    - review_scores_accuracy
+    - review_scores_checkin
+    - review_scores_cleanliness
+    - review_scores_communication
+    - review_scores_location
+    - review_scores_rating
+    - review_scores_value
+    reviews_sha256: 5cb26a8a226f8d0dbcb3d6a3707e51e8f298be5fe67527658e1db03a0e5b8667
+  london:
+    role: secondary
+    analysis_sha256: c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35
+    listings_sha256: 8017870734a9bffa1b424937372e5f02f8c4a114e5060534d7423be5fd718b4c
+    outcomes:
+    - price
+    - review_scores_accuracy
+    - review_scores_checkin
+    - review_scores_cleanliness
+    - review_scores_communication
+    - review_scores_location
+    - review_scores_rating
+    - review_scores_value
+  bangkok:
+    role: secondary
+    analysis_sha256: c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35
+    listings_sha256: 87520f84e8ca495f6d48ae144685838c62d17e618e346e9c5e103120232a1f31
+    outcomes:
+    - price
+    - review_scores_accuracy
+    - review_scores_checkin
+    - review_scores_cleanliness
+    - review_scores_communication
+    - review_scores_location
+    - review_scores_rating
+    - review_scores_value
+  tokyo:
+    role: secondary
+    analysis_sha256: c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35
+    listings_sha256: 02cf42d1c82a72eea579f0a8156ced39e83763f1bdc0b72452b092f70429838b
+    outcomes:
+    - price
+    - review_scores_accuracy
+    - review_scores_checkin
+    - review_scores_cleanliness
+    - review_scores_communication
+    - review_scores_location
+    - review_scores_rating
+    - review_scores_value
