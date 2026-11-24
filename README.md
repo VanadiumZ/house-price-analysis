@@ -10,6 +10,7 @@
 - [成员 B 清洁、入住、准确度和公开低分](reports/member_B/分析报告.md)
 - [共享研究报告、数据与方法](reports/shared/研究报告.md)
 - [双方深度分析与图表证据](reports/shared/深度分析与图表.md)
+- [文献检索与方法复验](reports/shared/文献检索与方法复验.md)
 - [悉尼评论文本分析，AI 辅助标注](reports/shared/悉尼评论文本分析.md)
 
 - [中文执行记录](docs/执行记录.md)
