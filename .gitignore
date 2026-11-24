@@ -32,3 +32,5 @@ __pycache__/
 *.egg-info/
 
 /.aws/
+
+/reports/deep_dive/
