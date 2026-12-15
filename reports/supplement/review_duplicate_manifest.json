@@ -1,0 +1,11 @@
+{
+  "source_reviews_sha256": {
+    "tokyo": "b41b088b5604b80f93e4582080ec693978597d9340e70239f03d0a84070eea50",
+    "london": "5ad4821b953c594342b0f0bb0e6b3e6f0962b5f7aad338819b6878c93941139d",
+    "sydney": "5cb26a8a226f8d0dbcb3d6a3707e51e8f298be5fe67527658e1db03a0e5b8667",
+    "bangkok": "d6dbc2222c4d3563a76604f15e188864256980053d455ca91d51bd4d05bc93eb"
+  },
+  "script_sha256": "5ea3f19bdc595fca5123c73bd24429e36f518fb53999884aade105d11eb7f972",
+  "output_sha256": "e5010b383c85bc57809a2146e3bd6dc5b99abfcb8b2873366304d1c71af0fa8f",
+  "identical_definition": "same MD5 of all non-ID source fields"
+}

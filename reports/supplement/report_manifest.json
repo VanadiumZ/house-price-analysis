@@ -1,0 +1,42 @@
+{
+  "script_sha256": "091639ab8739aef9b7984fe85444a80614a3d393b0a06f345d137979c7ed3385",
+  "inputs": {
+    "reports/supplement/review_duplicate_diagnostics.csv": "e5010b383c85bc57809a2146e3bd6dc5b99abfcb8b2873366304d1c71af0fa8f",
+    "reports/supplement/structural/omitted_confounder_grid.csv": "38e1b666e06266df7634180c0f46c729de416e014b0de15841c7a1486f6583c2",
+    "reports/supplement/structural/regional_descriptive.csv": "02ac94b37745c6bcaff8d48dd155106d5890789fb26fd6956c702128d34765d1",
+    "reports/supplement/structural/regional_models.csv": "d1001f7fcae46d606b2a59f35c85d1332bcc5be35de3eb775e49885219c68409",
+    "reports/supplement/text/all_topic_differences.csv": "d3531607328db2365d6ab7a2281761fc44e841d659a120f3fa5010cd290edf4a",
+    "reports/supplement/availability/models.csv": "b9f610bca502bdd5fc5d2f16ec8373f8c103ec71ac9ed5c71ec43f9fdba58d64",
+    "reports/supplement/availability/sample_flow.csv": "1b2323139af7080d48fc7958d6c0d3a7cb7353be933cad602abaf26101f79d3d",
+    "reports/supplement/text/bangkok/topic_differences.csv": "9dfdb361e617e39ca5f59f482b6bb2709c81d4c0fa283935794ecec1a20c6651",
+    "reports/supplement/text/bangkok/language_estimates.csv": "d03309fb5a0fe3bd6687ddafb6e3cfcb6c13ab58a258cb5c010a1647c0728989",
+    "reports/supplement/text/sydney/topic_differences.csv": "5e2cd7644b13194b7e0e47f15d58e4ff6d60b251a5d7aba9d623fe2a94f4f7c7",
+    "reports/supplement/text/sydney/language_estimates.csv": "f877c3f14eb7ad9d4ef2d4e47cead809a75682cd736160a6f4f6337e20d54873",
+    "reports/supplement/text/tokyo/topic_differences.csv": "a1bf060d800ea4db6b1dfd750b0efc08405c21513fd48360748f03c0cc0f2a57",
+    "reports/supplement/text/tokyo/language_estimates.csv": "204fe28b16281817e17e11ab9d39663ca715068a177e82a62e3856f0a106a151",
+    "reports/supplement/text/london/topic_differences.csv": "c627d02867b6a59da58f90b70fa6bac35937b3127c94756ae0850ea45e6c78f7",
+    "reports/supplement/text/london/language_estimates.csv": "04125b7656b9e10c9d32dda8d4bb285fef3240dd98cfe75368dbef14c8818e93",
+    "reports/supplement/bootstrap/bangkok/bootstrap_summary.csv": "571157b6d2873bd4f720473ba91b5a3d0d80533cf9a5713e2c14da59e4c45cbf",
+    "reports/supplement/bootstrap/bangkok/bootstrap_draws.csv": "aed0ad55964785f73f539ef656e4278920ea869894dec1060742188b6219145e",
+    "reports/supplement/bootstrap/sydney/bootstrap_summary.csv": "552832151295ae53ef41903ee1bd0882b4fca69476339a5caf339adb362fed43",
+    "reports/supplement/bootstrap/sydney/bootstrap_draws.csv": "089f1e9c1f6b9397ca96622ca1c2f0534bfaac5d48583e62a91e78ff2284ebb1",
+    "reports/supplement/bootstrap/tokyo/bootstrap_summary.csv": "f8e783e901254f8e453627b1ef24b6fdc471534af2f802d1a8cf44f1b4a9a56f",
+    "reports/supplement/bootstrap/tokyo/bootstrap_draws.csv": "487d6c050e13b7869521b8f5a254acc9d5c1ddabe20185f0bcfc2b57f6e144bd",
+    "reports/supplement/bootstrap/london/bootstrap_summary.csv": "56baa9f9c1aad13725ee3ad4af0fa1f1d9a27144cf47913215e6d5559364ff5c",
+    "reports/supplement/bootstrap/london/bootstrap_draws.csv": "be7aacf3c4da7e80a3258e63beec18590843b3e82b785d08bab528078cfcefae",
+    "reports/supplement/replay.json": "fd6f0362eb89ae06a2df340615a71191b8e4209820d2fa81130143c05535e14f",
+    "reports/supplement/audit.json": "ef04ca3ad495ac6fcad379eba3f81ac6e5d14d9aa21f1c65bd6bd0e43e8bd57c",
+    "reports/supplement/logs/release_audit.json": "9c113b7fa8ee800e361a98bcdb7561823dcd7d473d8c0321f92e4f376b3495b4",
+    "reports/shared/audit_summary.csv": "9c0b1a5b6007d91d8e5f769765d5bc5438f68b1c7cd7b50d053c05abc58cd4a0",
+    "docs/\u5730\u57df\u6587\u732e\u68c0\u7d22\u8bb0\u5f55.md": "364c91f7e4e4fd80ecb91a7fc00d31a699de4430fc8185e734ede9bc2636bc8f",
+    "docs/\u8865\u5145\u5b9e\u9a8c\u6267\u884c\u8bb0\u5f55.md": "1c25db53097ac4dda277bbd2dc4c981541531faac8ccd4ae678c7a501deea15b"
+  },
+  "outputs": {
+    "reports/evidence/5756c6c846da46642f21/coefficients.csv": "dd305c962aa421c2eb640993cd338887975d753c7d455902d4fac651adf52884",
+    "reports/evidence/5756c6c846da46642f21/ml_metrics.csv": "1046b084d55e374c9d034f776dde92a16a2fb43b228b7c979f19cd3274dc3778",
+    "reports/shared/\u8865\u5145\u5b9e\u9a8c\u4e0e\u5730\u57df\u6848\u4f8b\u62a5\u544a.md": "92600ef8cb78756af41905a376b3b24f8bb8e04c8e5c752a34c3de1ee220e8c1",
+    "reports/supplement/regional_price.png": "e81a4aec92531469d3af423b11322f2a9cf1dd59e7d326489bd986a63c5242bb",
+    "reports/member_A/\u8865\u5145\u5b9e\u9a8c\u8bba\u8bc1.md": "d60ac595c0650365d854b083f8dd5862e300120c64f2a986daa1efffeaaff354",
+    "reports/member_B/\u8865\u5145\u5b9e\u9a8c\u8bba\u8bc1.md": "d7545c609d3a074ac80e7f2a66e89a739b462a8713795474794ab6d86dfcee48"
+  }
+}

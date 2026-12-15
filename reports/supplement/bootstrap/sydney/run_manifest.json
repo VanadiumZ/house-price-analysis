@@ -1,0 +1,12 @@
+{
+  "source_run": "3f3dcf8ba3904f9be12d",
+  "module_sha256": "01a196ce7a42851a664906c6d18e895afac8eaf5cb31f9db0e6354a050cd732f",
+  "source_manifest_sha256": "5e88d2fae6f3256563766af12ad9252f902b6da1fc2957f852e9ffbdf0169c68",
+  "config_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+  "artifacts": {
+    "bootstrap_draws.csv": "089f1e9c1f6b9397ca96622ca1c2f0534bfaac5d48583e62a91e78ff2284ebb1",
+    "bootstrap_summary.csv": "552832151295ae53ef41903ee1bd0882b4fca69476339a5caf339adb362fed43"
+  },
+  "city": "sydney",
+  "draws": 499
+}

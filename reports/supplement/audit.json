@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "aggregate_artifacts": 25,
+  "bootstrap_records": 13972,
+  "bootstrap_intervals_published": 20,
+  "regional_model_slots": 84,
+  "text_model_slots": 104,
+  "availability_model_slots": 56,
+  "duplicate_id_audit": "matches E0 and source SHA256",
+  "confounding_grid_rows": 448,
+  "blank_host_disjoint_human_items": 765,
+  "structured_replay": {
+    "run_id": "5756c6c846da46642f21",
+    "status": "verified",
+    "artifacts_verified": 149,
+    "dataset_kind": "official_local",
+    "recomputed": true
+  },
+  "human_validation": "pending; not represented as completed"
+}

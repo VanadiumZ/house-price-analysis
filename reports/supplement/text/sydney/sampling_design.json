@@ -1,0 +1,20 @@
+{
+  "city": "sydney",
+  "snapshot": "2026-09-16",
+  "eligible_listings_by_arm": {
+    "P": 5125,
+    "S": 3515
+  },
+  "sampled_listings_by_arm": {
+    "P": 600,
+    "S": 600
+  },
+  "sampled_comments": 13869,
+  "sampled_english_comments": 12297,
+  "human_packet_N": 165,
+  "human_packet_hosts": 165,
+  "previously_annotated_hosts_excluded": 261,
+  "annotation_status": "awaiting independent humans",
+  "sampling": "S/P-stratified SRS of <=600 listings; <=20 cleaned comments per listing",
+  "language_estimand": "HT-weighted eligible main-sample recent comments; estimated not census"
+}

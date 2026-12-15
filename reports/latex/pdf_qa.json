@@ -1,0 +1,208 @@
+{
+  "status": "verified",
+  "script_sha256": "882236611f525182885d645c583e0f53510bde00706ea0694f8a7c1ce35b5ec1",
+  "reports": {
+    "A": {
+      "pages": 17,
+      "bookmarks": 31,
+      "external_links": 13,
+      "price_numbers_checked": 12,
+      "missing_glyphs": 0,
+      "overfull_boxes": 0,
+      "page_detail": [
+        {
+          "page": 1,
+          "text_characters": 223,
+          "images": 0
+        },
+        {
+          "page": 2,
+          "text_characters": 534,
+          "images": 0
+        },
+        {
+          "page": 3,
+          "text_characters": 1996,
+          "images": 0
+        },
+        {
+          "page": 4,
+          "text_characters": 1465,
+          "images": 0
+        },
+        {
+          "page": 5,
+          "text_characters": 1190,
+          "images": 0
+        },
+        {
+          "page": 6,
+          "text_characters": 1177,
+          "images": 0
+        },
+        {
+          "page": 7,
+          "text_characters": 1460,
+          "images": 0
+        },
+        {
+          "page": 8,
+          "text_characters": 1140,
+          "images": 0
+        },
+        {
+          "page": 9,
+          "text_characters": 1097,
+          "images": 0
+        },
+        {
+          "page": 10,
+          "text_characters": 1539,
+          "images": 0
+        },
+        {
+          "page": 11,
+          "text_characters": 1417,
+          "images": 0
+        },
+        {
+          "page": 12,
+          "text_characters": 687,
+          "images": 1
+        },
+        {
+          "page": 13,
+          "text_characters": 833,
+          "images": 0
+        },
+        {
+          "page": 14,
+          "text_characters": 1021,
+          "images": 0
+        },
+        {
+          "page": 15,
+          "text_characters": 644,
+          "images": 0
+        },
+        {
+          "page": 16,
+          "text_characters": 1516,
+          "images": 0
+        },
+        {
+          "page": 17,
+          "text_characters": 1580,
+          "images": 0
+        }
+      ],
+      "artifacts": {
+        "reports/latex/member_A/report_A.pdf": "937b51c10a3ad5edacc5f532c5edfa48fabc42bb7181c4a4709d6171c5e8fc01",
+        "reports/latex/member_A/report_A.tex": "435bb2534d4187bec881343f5f5bae1a389a8ad0d0177ac16ff8ac4815591820",
+        "reports/latex/member_A/figures/core_scores.pdf": "28cc0afccc7b8ebb2a9a71696a58b953c25f2fc14b2ee74f3a5ab1a78582352f",
+        "reports/latex/member_A/figures/regional_price.png": "e81a4aec92531469d3af423b11322f2a9cf1dd59e7d326489bd986a63c5242bb"
+      }
+    },
+    "B": {
+      "pages": 17,
+      "bookmarks": 32,
+      "external_links": 13,
+      "price_numbers_checked": 12,
+      "missing_glyphs": 0,
+      "overfull_boxes": 0,
+      "page_detail": [
+        {
+          "page": 1,
+          "text_characters": 223,
+          "images": 0
+        },
+        {
+          "page": 2,
+          "text_characters": 478,
+          "images": 0
+        },
+        {
+          "page": 3,
+          "text_characters": 2096,
+          "images": 0
+        },
+        {
+          "page": 4,
+          "text_characters": 1465,
+          "images": 0
+        },
+        {
+          "page": 5,
+          "text_characters": 1190,
+          "images": 0
+        },
+        {
+          "page": 6,
+          "text_characters": 1395,
+          "images": 0
+        },
+        {
+          "page": 7,
+          "text_characters": 1461,
+          "images": 0
+        },
+        {
+          "page": 8,
+          "text_characters": 1256,
+          "images": 0
+        },
+        {
+          "page": 9,
+          "text_characters": 1339,
+          "images": 0
+        },
+        {
+          "page": 10,
+          "text_characters": 1358,
+          "images": 0
+        },
+        {
+          "page": 11,
+          "text_characters": 1391,
+          "images": 0
+        },
+        {
+          "page": 12,
+          "text_characters": 1510,
+          "images": 0
+        },
+        {
+          "page": 13,
+          "text_characters": 275,
+          "images": 1
+        },
+        {
+          "page": 14,
+          "text_characters": 1173,
+          "images": 0
+        },
+        {
+          "page": 15,
+          "text_characters": 1071,
+          "images": 0
+        },
+        {
+          "page": 16,
+          "text_characters": 1516,
+          "images": 0
+        },
+        {
+          "page": 17,
+          "text_characters": 1580,
+          "images": 0
+        }
+      ],
+      "artifacts": {
+        "reports/latex/member_B/report_B.pdf": "28c0f9bfa648a5d30b8b9ebdf6b51db17c2c510a6c9b84aa155ef8efd84954bd",
+        "reports/latex/member_B/report_B.tex": "2dbd4a2b3202750b1cf26147804397b860a0ed7c3e11f754ec29dda98268a633",
+        "reports/latex/member_B/figures/core_scores.pdf": "57a0c7fe376f206528c0c6424bee2f875611e8c50e1e1b19941774c1c24b4d4f",
+        "reports/latex/member_B/figures/regional_price.png": "e81a4aec92531469d3af423b11322f2a9cf1dd59e7d326489bd986a63c5242bb"
+      }
+    }
+  }
+}

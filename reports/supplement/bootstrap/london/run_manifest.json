@@ -1,0 +1,12 @@
+{
+  "source_run": "3f3dcf8ba3904f9be12d",
+  "module_sha256": "01a196ce7a42851a664906c6d18e895afac8eaf5cb31f9db0e6354a050cd732f",
+  "source_manifest_sha256": "5e88d2fae6f3256563766af12ad9252f902b6da1fc2957f852e9ffbdf0169c68",
+  "config_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+  "artifacts": {
+    "bootstrap_draws.csv": "be7aacf3c4da7e80a3258e63beec18590843b3e82b785d08bab528078cfcefae",
+    "bootstrap_summary.csv": "56baa9f9c1aad13725ee3ad4af0fa1f1d9a27144cf47913215e6d5559364ff5c"
+  },
+  "city": "london",
+  "draws": 499
+}

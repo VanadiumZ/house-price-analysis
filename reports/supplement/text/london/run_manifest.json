@@ -1,0 +1,14 @@
+{
+  "source_reviews_sha256": "5ad4821b953c594342b0f0bb0e6b3e6f0962b5f7aad338819b6878c93941139d",
+  "source_listings_sha256": "8017870734a9bffa1b424937372e5f02f8c4a114e5060534d7423be5fd718b4c",
+  "module_sha256": "5c1bb3e36afb8bc6c0988da5d1a7441a8b8b5b34da466f00cde27da0be8cf614",
+  "config_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+  "private_sample_sha256": "4a4335e42fe327c83e402722db0de7d1d5042fa88c6f3005b92f2d1e949054f9",
+  "secret_sha256": "c2e843e866bc96f4e0c4afdca5abd83ed30771a398941112b51737b11f476a35",
+  "language_implementation": "langdetect; fixed seed",
+  "artifacts": {
+    "language_estimates.csv": "04125b7656b9e10c9d32dda8d4bb285fef3240dd98cfe75368dbef14c8818e93",
+    "sampling_design.json": "80402eb2d2f1f7b6f4a57cca0f381df51c1e49aef13f7a6954c590907ac4fe0c",
+    "topic_differences.csv": "c627d02867b6a59da58f90b70fa6bac35937b3127c94756ae0850ea45e6c78f7"
+  }
+}

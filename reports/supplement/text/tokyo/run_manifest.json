@@ -1,0 +1,14 @@
+{
+  "source_reviews_sha256": "b41b088b5604b80f93e4582080ec693978597d9340e70239f03d0a84070eea50",
+  "source_listings_sha256": "02cf42d1c82a72eea579f0a8156ced39e83763f1bdc0b72452b092f70429838b",
+  "module_sha256": "5c1bb3e36afb8bc6c0988da5d1a7441a8b8b5b34da466f00cde27da0be8cf614",
+  "config_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+  "private_sample_sha256": "3cd34f448ccebfd47cb5fed33ca97ac39b68a83ecfe0fb10a5b9984d82ac54ff",
+  "secret_sha256": "d76a077925fa2dc0d43b75eed45efca12cf1655a7640a2bb201e575bc1ae939e",
+  "language_implementation": "langdetect; fixed seed",
+  "artifacts": {
+    "language_estimates.csv": "204fe28b16281817e17e11ab9d39663ca715068a177e82a62e3856f0a106a151",
+    "sampling_design.json": "f7896ee62662efa028955050b5b307a6c51fe3852c90fc749f738ad867b52f98",
+    "topic_differences.csv": "a1bf060d800ea4db6b1dfd750b0efc08405c21513fd48360748f03c0cc0f2a57"
+  }
+}

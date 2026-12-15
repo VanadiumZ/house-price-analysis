@@ -1,0 +1,24 @@
+{
+  "status": "rendered_and_checked",
+  "built_utc": "2026-11-25T14:25:20.462955+00:00",
+  "compiler": "Tectonic 0.15.0; offline cached bundle",
+  "compiler_sha256": "4df19452c202c5bef9f7c7e4a01a3f2b9d5199f0a1f73b70b4fe1bffbc9837f6",
+  "python": "3.12.3",
+  "source_run": "5756c6c846da46642f21",
+  "pages": {
+    "A": 17,
+    "B": 17
+  },
+  "outputs": {
+    "member_A/report_A.tex": "435bb2534d4187bec881343f5f5bae1a389a8ad0d0177ac16ff8ac4815591820",
+    "member_A/report_A.pdf": "937b51c10a3ad5edacc5f532c5edfa48fabc42bb7181c4a4709d6171c5e8fc01",
+    "member_A/figures/core_scores.pdf": "28cc0afccc7b8ebb2a9a71696a58b953c25f2fc14b2ee74f3a5ab1a78582352f",
+    "member_A/figures/regional_price.png": "e81a4aec92531469d3af423b11322f2a9cf1dd59e7d326489bd986a63c5242bb",
+    "member_B/report_B.tex": "2dbd4a2b3202750b1cf26147804397b860a0ed7c3e11f754ec29dda98268a633",
+    "member_B/report_B.pdf": "28c0f9bfa648a5d30b8b9ebdf6b51db17c2c510a6c9b84aa155ef8efd84954bd",
+    "member_B/figures/core_scores.pdf": "57a0c7fe376f206528c0c6424bee2f875611e8c50e1e1b19941774c1c24b4d4f",
+    "member_B/figures/regional_price.png": "e81a4aec92531469d3af423b11322f2a9cf1dd59e7d326489bd986a63c5242bb"
+  },
+  "validation_sha256": "2b8f1e46547b32b8a8e0d6aac33332503115e7b5abfd6135488a6e1da2262558",
+  "source_manifest_sha256": "15bb547a6530e878efe41afc70a69ac624dbd774741360aa35e4e280f254c02f"
+}

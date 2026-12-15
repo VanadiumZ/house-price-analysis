@@ -1,0 +1,8 @@
+city,outcome,N,N_hosts,ESS_S,N_S,hosts_S,ESS_P,N_P,hosts_P,max_abs_smd,coef,status,draws_requested,draws_success,interval_status,bootstrap_sd,ci_low,ci_high,display_coef,display_ci_low,display_ci_high,error
+bangkok,price_local,7690,1845,1007.3098976298942,1108,1108,3128.9795295222307,6582,737,0.07451599025003808,-0.09619199676421619,ok,499,240,withheld,0.031552801430814355,,,-9.171038933961311,,,
+bangkok,review_scores_rating,6074,1579,816.3963250994461,885,885,2635.528489168129,5189,694,0.14880124093584357,,failed,499,1,withheld,,,,,,,Outcome balance failed
+bangkok,review_scores_communication,6074,1579,816.3963250994461,885,885,2635.528489168129,5189,694,0.14880124093584357,,failed,499,1,withheld,,,,,,,Outcome balance failed
+bangkok,review_scores_value,6074,1579,816.3963250994461,885,885,2635.528489168129,5189,694,0.14880124093584357,,failed,499,1,withheld,,,,,,,Outcome balance failed
+bangkok,review_scores_cleanliness,6074,1579,816.3963250994461,885,885,2635.528489168129,5189,694,0.14880124093584357,,failed,499,1,withheld,,,,,,,Outcome balance failed
+bangkok,review_scores_checkin,6074,1579,816.3963250994461,885,885,2635.528489168129,5189,694,0.14880124093584357,,failed,499,1,withheld,,,,,,,Outcome balance failed
+bangkok,review_scores_accuracy,6074,1579,816.3963250994461,885,885,2635.528489168129,5189,694,0.14880124093584357,,failed,499,1,withheld,,,,,,,Outcome balance failed

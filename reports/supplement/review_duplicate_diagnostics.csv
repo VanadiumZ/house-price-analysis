@@ -1,0 +1,5 @@
+duplicate_ids,duplicate_rows,max_multiplicity,identical_payload_ids,identical_payload_rows,conflicting_payload_ids,cross_listing_ids,city
+156809,698392.0,33,0,0.0,156809,156809,tokyo
+4249,14830.0,10,0,0.0,4249,4249,london
+27,81.0,3,0,0.0,27,27,sydney
+0,0.0,0,0,0.0,0,0,bangkok

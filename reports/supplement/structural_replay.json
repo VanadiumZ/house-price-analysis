@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "artifacts": {
+    "omitted_confounder_grid.csv": "38e1b666e06266df7634180c0f46c729de416e014b0de15841c7a1486f6583c2",
+    "regional_models.csv": "d1001f7fcae46d606b2a59f35c85d1332bcc5be35de3eb775e49885219c68409",
+    "regional_descriptive.csv": "02ac94b37745c6bcaff8d48dd155106d5890789fb26fd6956c702128d34765d1"
+  },
+  "source_run": "3f3dcf8ba3904f9be12d",
+  "module_sha256": "01a196ce7a42851a664906c6d18e895afac8eaf5cb31f9db0e6354a050cd732f",
+  "script_sha256": "aa2a2966d8afc47b3b0e21705390b4124561fe143b2f2b2a9c48b99dca821982"
+}

@@ -1,0 +1,639 @@
+\documentclass[UTF8,fontset=fandol,zihao=false,11pt,a4paper]{ctexart}
+\usepackage[margin=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-regular.otf,SlantedFont=lmroman10-regular.otf]
+\setsansfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf]
+\setCJKsansfont{FandolSong-Bold.otf}
+\setmonofont{lmmono10-regular.otf}
+\DeclareMathSizes{10.95}{10}{7}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\DeclareMathSizes{8}{8}{7}{7}
+\ctexset{section={format=\large\bfseries},subsection={format=\normalsize\bfseries},subsubsection={format=\normalsize\bfseries}}
+\definecolor{ink}{HTML}{17324D}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Airbnb Host Comparison Study},pdftitle={单房源经营者的价值与沟通优势：证据及边界}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Airbnb 房东规模比较}
+\fancyhead[R]{\small 成员 A · 初审稿}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.14}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\color{ink}
+\vspace*{18mm}
+{\large 可复现观察性研究\par}
+\vspace{13mm}
+{\Huge\bfseries 成员 A 研究报告\par}
+\vspace{9mm}
+{\LARGE\bfseries 单房源经营者的价值与沟通优势：证据及边界\par}
+\vspace{10mm}
+{\large 伦敦 · 悉尼 · 曼谷 · 东京\par}
+\vspace{20mm}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{5mm}
+\noindent 研究期：2026 年 9 月官方快照\par
+\noindent 报告版本：2026 年 11 月 25 日，初步审阅版 v1.0\par
+\noindent 样本：179,679 条房源；83,756 条主旅游样本\par
+\noindent 来源：Inside Airbnb，CC BY 4.0\par
+\vfill
+{\normalsize 本报告采用共同的数据、模型和质量门槛，独立组织本方论证。所有价差、评分和文本结果均为观察性关联。数据不包含实际订单、营收或安全事故。\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+
+\section*{摘要}\addcontentsline{toc}{section}{摘要}
+
+本报告检验单房源经营者是否在旅客价值感和沟通体验上具有可观察优势。使用四城同口径整套短住主样本，按房东聚类推断，分别比较未调整、区位调整、物理属性调整和共同支持重叠总体。伦敦与悉尼的价值、沟通及总体公开评分方向稳定支持 S 组；重估倾向权重的房东簇 bootstrap 保留这些方向。价格论据则必须收窄：悉尼调整后的 P 组挂牌溢价在房源等权模型为正，但重叠 bootstrap 区间跨零，不能主张典型单房源经营者普遍更便宜。
+
+东京和曼谷的调整挂牌折价构成对我方价格主张的直接反证。新跨城文本中，个性化沟通和正面价值提及没有一致组间差异，故不能从评分进一步推断“人情味”机制。四城地域案例及当地制度说明，规模、区位和产品构成需要共同分析。本文可以支持的结论是：在伦敦和悉尼的可观察市场内，S 房源值得作为公开评分较高的比较对象；这一结论不等于规模造成服务改善，也不等于存在普遍价格优势。
+
+\par\noindent\textbf{关键词：}Airbnb；房东经营规模；公开评分；共同支持；房东聚类；地域异质性。
+\par\noindent\textbf{审阅口径：}全文差异均为 P 减 S。价格单位为城内百分比；评分为 1--5 分上的分差；低分与文本为百分点。正负方向本身不等于显著或因果效果。
+\clearpage\begingroup\small\linespread{1.0}\selectfont\setlength{\parskip}{0pt}\tableofcontents\endgroup\clearpage\pagenumbering{arabic}
+
+
+
+\section{研究问题、竞争主张与估计对象}
+
+
+
+本研究讨论旅客在同一城市内选择房源时，平台观察到的经营规模是否提供有用的价格与公开体验信息。竞争主张分别为：小规模经营可能带来沟通和价值感优势；规模化经营可能带来流程一致性、价格效率和服务稳定性。两者都需接受相同结果和反证检验，不能通过更换城市、阈值或分母使某一方获胜。
+
+经营规模采用 \texttt{calculated\_host\_listings\_count}：S=1，M=2--4，P$\geq$5，未知值保持未知。它是同一市场中平台可见组合规模的代理变量，不代表公司身份、法律产权或实际管理团队。M 单列进入主回归；P 的结论不能借用 M 的有利结果。
+
+主样本要求 \texttt{room\_type = Entire home/apt}，且有效整数最短住宿为 1--3 晚。该条件只表示基础规则与三晚需求兼容，没有检验具体日期是否连住三晚可订。结果适用范围为相应结局可观察、控制变量可用且满足模型支持门槛的房源。每个结局的样本不同，本文逐表报告房源数 $N$ 和房东簇数 $H$。
+
+X 模型描述物理和区位控制后的条件关联；O 模型面向重叠权重强调的可比总体。二者并非同一个估计目标。房东等权、评论数量限制、开放程度限制等敏感性分析也会改变总体，不能当作同一参数的重复测量。价格只按城市本币建模，绝不混合 GBP、AUD、THB、JPY 原始数值。
+
+
+\section{数据获取、清理与质量审计}
+
+
+
+原始来源为 Inside Airbnb 官方详细房源与评论文件\cite{ia,assumptions}。四城采用各自 2026 年 9 月快照，明确日期差，不把四城当作严格同一天的市场实验。已缓存文件复用，不覆盖 raw；通过 gzip/CSV 验证后记录 URL、字节、行数和 SHA256。原始评论、身份映射及私有样本键不纳入公开报告。
+
+房源以城市、快照日期、房源 ID 为唯一键。评论是多对一关系，先清理和聚合到房源再连接，并检查连接前后行数及一对一契约。价格和评分缺失不填零。主样本、结局可观察、有效控制和共同支持的筛选分别记录，不将缺价房源暗中归为低价。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{数据快照与主样本流}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llllllll}
+\toprule
+城市 & 快照 & 货币 & 原始房源 & 主样本 & S & M & P \\
+\midrule
+伦敦 & 09-17 & GBP & 91,954 & 45,799 & 18,158 & 8,042 & 19,599 \\
+悉尼 & 09-16 & AUD & 20,833 & 12,257 & 4,051 & 2,203 & 6,003 \\
+曼谷 & 09-22 & THB & 30,922 & 10,518 & 1,446 & 1,732 & 7,340 \\
+东京 & 09-25 & JPY & 35,970 & 15,182 & 2,407 & 3,465 & 9,310 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 快照年份均为 2026；总房源 179,679，主样本 83,756。来源：Inside Airbnb。\end{minipage}
+\end{minipage}\par\medskip
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{分组结局覆盖与评论排除}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llllll}
+\toprule
+城市 & 有价 S/P (\%) & 有总评 S/P (\%) & 源评论 & ID冲突隔离 & 快照后排除 \\
+\midrule
+伦敦 & 54.6 / 83.1 & 82.1 / 82.7 & 2,323,969 & 14,830 & 948 \\
+悉尼 & 87.8 / 91.6 & 91.6 / 89.5 & 829,163 & 81 & 3 \\
+曼谷 & 90.7 / 97.6 & 67.3 / 78.2 & 721,646 & 0 & 257 \\
+东京 & 96.6 / 95.5 & 94.5 / 86.9 & 1,677,064 & 698,392 & 917 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+
+伦敦的有价覆盖尤其不对称，因此有价房源价差不能代表全部房源。评分同样只来自公开反馈，不能推断未入住者或未评论者的体验。四城共 5,551,842 条原始评论，这不是最终可分析评论数。
+
+\textbf{东京评论存在严重来源限制。}698,392 行、约 41.64\% 的源评论因 ID 冲突隔离；156,809 个重复 ID 都跨房源且载荷不同。伦敦与悉尼对应冲突 ID 为 4,249 和 27，曼谷未发现。它们不是可以任意保留第一行的完全重复。成因未确定，本文不擅自修补标识，也不把问题归因于平台行为。东京文本只代表隔离后保留的语料；人工标注亦不能恢复这种来源选择造成的代表性损失。房源文件的挂牌价和累计评分不是从这些评论行重新计算而来。
+
+
+
+\section{模型设计与推断纪律}
+
+
+
+\subsection{回归与可比较总体}
+对城内房源 $i$ 的连续结局，依次估计 U（未调整）、L（区位与粗产品类型）和 X（再加入容量、卧室、床、卫浴及可用设施）：
+\begin{equation}
+y_i=\alpha+\beta_M 1(M_i)+\beta_P 1(P_i)+X_i'\gamma+\varepsilon_i.
+\end{equation}
+价格令 $y_i=\log(p_i)$，展示 $100[\exp(\beta_P)-1]$；评分保留分值。标准误按城内房东聚类，置信区间使用房东簇数对应的自由度。不同房源由同一房东经营时，不将其视为独立经营者。
+
+响应率、超级房东与同期评论可能是结果、选择指标或中介，不能自动加入基线控制。低总体评分定义为严格低于 4.5、4.7 或 4.8，采用 GLM 的标准化概率差；诊断失败时允许已声明的聚类线性概率模型回退。低分是房源公开评价事件，绝不是事故率、取消率或投诉工单率。
+
+\subsection{重叠权重、门槛与不确定性}
+S/P 比较估计倾向概率 $e(X)$，P 使用 $1-e(X)$、S 使用 $e(X)$ 的重叠权重\cite{overlap}；先按预定产品/区位层限制，再处理共同支持。有效样本量定义为 $(\sum w)^2/\sum w^2$。每组至少 100 套房源、30 个房东，目标 ESS 至少 80，最大绝对 SMD 不超过 0.10。惩罚逻辑回归和支持截取不保证自动精确平衡，门槛必须实测。
+
+每城 499 次按 S/P 分层有放回重抽完整房东簇，重新拟合倾向、支持和权重；重复房东副本单独编号。原点门槛失败或成功重复不足 90\%，拒绝发布区间。通过者使用探索性百分位 95\% 区间；非光滑支持边界与 499 次的尾部模拟误差仍限制覆盖率。失败重复全部保留。
+
+\subsection{多重检验与敏感性}
+主结果每城预设的价值、沟通、清洁、入住和准确度五项评分统一 BH；总体评分单列。扩展中地域 84 个槽位、文本 104 个槽位、开放程度 56 个槽位分别组成探索性 BH 检验族，失败槽位以 $p=1$ 保留。每族校正不等于控制整个研究全部问题的错误率。未经校正的区间不可直接冒称校正后显著。
+
+其他检验包括价格截尾/缩尾、分位数、至少 5/10 条评论、房东等权、剔除头部 P 房东及共同可观察结果样本。遗漏混杂按偏 $R^2$ 计算消除当前 X 点估计所需强度\cite{ovb}。这些检验衡量脆弱性，不消除未观察装修、微区位和住客选择带来的混杂。
+
+
+
+\section{主结果：价格与本方核心结局}
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{挂牌价：未调整与 X 调整关联}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+\toprule
+城市 & U (\%) & X (\%) [95\% CI] & N & H \\
+\midrule
+伦敦 & +20.02 & +0.31 [-2.02, +2.69] & 32,256 & 14,871 \\
+悉尼 & +13.46 & +6.24 [+1.71, +10.98] & 11,113 & 5,018 \\
+曼谷 & -20.06 & -11.18 [-16.03, -6.05] & 10,114 & 2,892 \\
+东京 & -19.06 & -8.58 [-11.39, -5.68] & 14,540 & 5,230 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize P 减 S；价格为本币挂牌字段的城内相对差异，非实付金额。所有区间按房东聚类。\end{minipage}
+\end{minipage}\par\medskip
+
+
+伦敦原始 P 溢价在区位和物理控制后接近零，说明产品构成对粗比较很重要。悉尼 X 中 P 更贵，但该结论不能替代重叠或房东等权结果。东京和曼谷的折价是我方必须承认的反例；不能因为本方讨论“性价比”就删去这些市场。
+
+价值评分本身混合住客对价格与住宿的主观判断，不是每单位货币的客观福利。沟通评分同样是房源累计公开反馈，不直接度量每次消息的响应时间。两项结局应独立报告，不能把评分差自动解释成个性化照顾机制。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{本方核心评分与总体评分：X 模型}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llllll}
+\toprule
+城市 & 结局 & P−S [95\% CI] & 核心q & N & H \\
+\midrule
+伦敦 & 价值 & -0.200 [-0.221, -0.179] & <0.0001 & 38,021 & 20,638 \\
+伦敦 & 沟通 & -0.147 [-0.167, -0.127] & <0.0001 & 38,029 & 20,646 \\
+伦敦 & 总体 & -0.196 [-0.218, -0.174] & — & 38,035 & 20,651 \\
+悉尼 & 价值 & -0.160 [-0.187, -0.133] & <0.0001 & 11,117 & 5,193 \\
+悉尼 & 沟通 & -0.108 [-0.132, -0.083] & <0.0001 & 11,118 & 5,194 \\
+悉尼 & 总体 & -0.143 [-0.169, -0.117] & — & 11,122 & 5,194 \\
+曼谷 & 价值 & -0.030 [-0.073, +0.012] & 0.4003 & 8,186 & 2,449 \\
+曼谷 & 沟通 & -0.009 [-0.046, +0.029] & 0.7107 & 8,186 & 2,449 \\
+曼谷 & 总体 & -0.033 [-0.075, +0.009] & — & 8,187 & 2,450 \\
+东京 & 价值 & -0.014 [-0.030, +0.001] & 0.0655 & 13,570 & 5,100 \\
+东京 & 沟通 & -0.014 [-0.025, -0.002] & 0.0578 & 13,570 & 5,100 \\
+东京 & 总体 & -0.022 [-0.037, -0.007] & — & 13,572 & 5,101 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 评分单位为分。核心 q 属每城五项评分族；总体评分的 q 留空表示未进入该族，并非检验失败。\end{minipage}
+\end{minipage}\par\medskip
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{figure}\makeatother
+\includegraphics[width=0.98\linewidth,height=.4\textheight,keepaspectratio]{figures/core_scores.pdf}
+\caption{本方核心评分的方向与名义区间。四城 2026 年 9 月快照；S=1、M=2--4、P 至少 5；整套、最短 1--3 晚。来源：Inside Airbnb，按已执行 X 模型绘制。}
+\end{minipage}\par\medskip
+
+
+
+\section{稳健性、失败估计与遗漏混杂}
+
+
+
+\subsection{重新估计权重的房东簇 bootstrap}
+下表与 X 对应不同总体。原点样本量只描述原始 O 样本；每次 bootstrap 的样本量和门槛会变化。成功次数不足时，不展示由少数成功重复拼出的“稳定区间”。本轮 28 项原点结果中 20 项可发布探索区间，8 项被拒绝。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{重叠总体：点估计与重估权重区间}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllllll}
+\toprule
+城市 & 结局 & 原点差 & 95\%区间 & 成功 & N & H \\
+\midrule
+伦敦 & 挂牌价 & — & 拒绝发布 & 0/499 & 25,668 & 11,238 \\
+伦敦 & 价值 & -0.204 & [-0.228, -0.183] & 499/499 & 30,562 & 16,247 \\
+伦敦 & 沟通 & -0.151 & [-0.174, -0.130] & 499/499 & 30,570 & 16,255 \\
+伦敦 & 总体 & -0.201 & [-0.226, -0.179] & 499/499 & 30,575 & 16,259 \\
+悉尼 & 挂牌价 & +4.549 & [-0.077, +7.850] & 476/499 & 8,653 & 3,720 \\
+悉尼 & 价值 & -0.160 & [-0.187, -0.132] & 479/499 & 8,668 & 3,863 \\
+悉尼 & 沟通 & -0.109 & [-0.138, -0.084] & 479/499 & 8,669 & 3,864 \\
+悉尼 & 总体 & -0.144 & [-0.171, -0.118] & 480/499 & 8,673 & 3,864 \\
+曼谷 & 挂牌价 & -9.171 & 拒绝发布 & 240/499 & 7,690 & 1,845 \\
+曼谷 & 价值 & — & 拒绝发布 & 1/499 & 6,074 & 1,579 \\
+曼谷 & 沟通 & — & 拒绝发布 & 1/499 & 6,074 & 1,579 \\
+曼谷 & 总体 & — & 拒绝发布 & 1/499 & 6,074 & 1,579 \\
+东京 & 挂牌价 & -8.551 & [-11.128, -5.194] & 477/499 & 10,465 & 3,446 \\
+东京 & 价值 & -0.012 & [-0.028, +0.005] & 468/499 & 9,635 & 3,343 \\
+东京 & 沟通 & -0.011 & [-0.023, +0.003] & 468/499 & 9,635 & 3,343 \\
+东京 & 总体 & -0.018 & [-0.035, -0.002] & 468/499 & 9,637 & 3,344 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 价格为百分比，评分为分值。“—”是原点门槛失败。全部区间为探索性。\end{minipage}
+\end{minipage}\par\medskip
+
+
+伦敦价格 0/499 次通过，不能解释为价差为零；其六项评分全部通过 499 次。曼谷价格仅 240/499 次通过，评分原点亦失败，故主回归折价不能自称得到稳定匹配确认。悉尼价格区间跨零，评分方向较稳定。东京价格折价保留，而小幅评分差不能扩写为明显体验差异。
+
+\subsection{改变分母和权重}
+房东等权让每个房东在结果样本中的总权重相同，回答“典型被观察房东”问题；原模型回答“典型被观察房源”问题。剔除头部 P 房东用于检查少数大组合的影响；共同结果样本检查各结局可观察性是否改变结论。下表不把估计对象变化伪装成主结果的完全替代。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{价格：样本和权重敏感性}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+\toprule
+城市 & 变体 & P−S (\%) [95\% CI] & N & H \\
+\midrule
+伦敦 & 房东等权 & -2.61 [-4.41, -0.79] & 32,256 & 14,871 \\
+伦敦 & 去头部1\% & -0.85 [-2.86, +1.20] & 30,293 & 14,854 \\
+伦敦 & 共同观察 & -1.65 [-3.64, +0.38] & 27,044 & 13,033 \\
+悉尼 & 房东等权 & -0.44 [-3.49, +2.71] & 11,113 & 5,018 \\
+悉尼 & 去头部1\% & +3.39 [-0.29, +7.20] & 10,652 & 5,013 \\
+悉尼 & 共同观察 & +3.88 [+0.04, +7.86] & 10,116 & 4,683 \\
+曼谷 & 房东等权 & -9.49 [-14.07, -4.67] & 10,114 & 2,892 \\
+曼谷 & 去头部1\% & -11.99 [-16.69, -7.02] & 9,420 & 2,884 \\
+曼谷 & 共同观察 & -10.10 [-14.48, -5.51] & 7,894 & 2,329 \\
+东京 & 房东等权 & -8.32 [-10.77, -5.79] & 14,540 & 5,230 \\
+东京 & 去头部1\% & -7.72 [-10.13, -5.23] & 13,612 & 5,217 \\
+东京 & 共同观察 & -8.25 [-11.09, -5.32] & 13,005 & 4,979 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+
+\subsection{未观察混杂敏感性}
+
+
+令遗漏变量与规模的偏解释度为 $r_D$，与结果的偏解释度为 $r_Y$。残差范数给出的偏差幅度为
+\begin{equation}
+B=\sqrt{\frac{r_Yr_D}{1-r_D}}\sqrt{\frac{SSE_Y}{SSE_D}}.
+\end{equation}
+令 $r_D=r_Y$，求能将当前 X 点估计推至零的等强度阈值。它不是显著性阈值，不使用独立同分布标准误代替房东聚类推断。未知装修、区位和住客构成实际达到多大强度，尚未识别。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{点估计归零所需的等强度偏解释度}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+\toprule
+城市 & 价格 & 价值 & 沟通 & 总体 \\
+\midrule
+伦敦 & 0.29 & 15.64 & 13.73 & 15.82 \\
+悉尼 & 6.08 & 16.37 & 14.06 & 15.78 \\
+曼谷 & 6.77 & 1.94 & 0.64 & 2.16 \\
+东京 & 7.02 & 1.76 & 2.16 & 2.72 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 数字为偏 $R^2$ 的百分数。小阈值意味着点估计容易被遗漏关联改变；不是因果识别证明。\end{minipage}
+\end{minipage}\par\medskip
+
+
+\subsection{开放程度与时间验证}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{至少 1/90 日开放房源的 X 价格关联}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+\toprule
+城市 & 至少开放日 & P−S (\%) [95\% CI] & N & H \\
+\midrule
+伦敦 & 1 & +0.31 [-2.01, +2.69] & 32,251 & 14,871 \\
+伦敦 & 90 & -1.15 [-3.60, +1.36] & 25,470 & 11,182 \\
+悉尼 & 1 & +6.24 [+1.71, +10.98] & 11,113 & 5,018 \\
+悉尼 & 90 & +5.62 [+0.91, +10.56] & 8,219 & 3,759 \\
+曼谷 & 1 & -11.18 [-16.03, -6.05] & 10,114 & 2,892 \\
+曼谷 & 90 & -12.17 [-17.22, -6.80] & 9,113 & 2,705 \\
+东京 & 1 & -8.58 [-11.40, -5.68] & 14,524 & 5,227 \\
+东京 & 90 & -8.27 [-11.26, -5.17] & 12,218 & 4,639 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+
+开放程度使用现有 \texttt{availability\_365} 的有效 0--365 整数值。四城主样本中该字段未发现缺失或非法值，但筛选会改变目标总体，并可能受经营策略和需求影响。因此它是选择敏感性，不是自动更无偏的控制。开放日数不能推算实际入住，更不证明连续三晚可订。尚无晚于本轮快照的已核验官方标签，真正未来预测未完成。
+
+
+\section{文本处理、语言选择与测量边界}
+
+
+
+四城均按 S/P 分层随机抽取最多各 600 套有近 365 日有效评论的主样本房源，再每套最多抽 20 条清理后评论。固定随机种子，评论顺序用保留的私有 HMAC 键确定。语言识别采用固定种子的 langdetect；只对英文运行冻结的 13 类否定感知规则，不在新城市结果上重新调参。
+
+实际抽取 4,800 套房源、52,245 条评论，其中识别为英文 37,287 条。语言比例按房源和评论两阶段入样概率加权，是清理后目标评论总体的估计；不是全市普查，也没有提供完整的设计型语言比例区间。主题先在房源内聚合，再控制物理、区位、文本长度及评论距快照时间，按房东聚类。至少 1/5 条样本英文评论的两种分母情景全部保留。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{两阶段文本样本与加权英文覆盖}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+\toprule
+城市 & 组别 & 房源 & 抽样评论 & 英文比例估计 (\%) \\
+\midrule
+伦敦 & S & 600 & 5109 & 80.32 \\
+伦敦 & P & 600 & 5413 & 70.57 \\
+悉尼 & S & 600 & 7149 & 90.71 \\
+悉尼 & P & 600 & 6720 & 85.81 \\
+曼谷 & S & 600 & 6340 & 64.79 \\
+曼谷 & P & 600 & 6631 & 62.63 \\
+东京 & S & 600 & 8119 & 58.83 \\
+东京 & P & 600 & 6764 & 56.99 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{冻结规则的探索性主题差异}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llllll}
+\toprule
+城市 & 主题 & P−S (百分点) [95\% CI] & q & N & H \\
+\midrule
+伦敦 & 个性化沟通 & +0.12 [-1.05, +1.30] & 1.0000 & 1163 & 996 \\
+伦敦 & 正面价值 & +0.20 [-0.48, +0.88] & 0.7919 & 1163 & 996 \\
+悉尼 & 个性化沟通 & +0.22 [-0.72, +1.15] & 0.8836 & 1190 & 860 \\
+悉尼 & 正面价值 & +0.21 [-0.38, +0.80] & 0.7475 & 1190 & 860 \\
+曼谷 & 个性化沟通 & -0.21 [-1.29, +0.87] & 0.9245 & 1131 & 877 \\
+曼谷 & 正面价值 & +0.67 [-0.23, +1.57] & 0.5575 & 1131 & 877 \\
+东京 & 个性化沟通 & -0.22 [-1.27, +0.82] & 0.9015 & 1097 & 910 \\
+东京 & 正面价值 & +0.86 [-0.28, +2.00] & 0.5575 & 1097 & 910 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 至少 1 条样本英文评论。q 来自四城、13 主题、两分母的完整 104 槽位族；全部失败记录保留。\end{minipage}
+\end{minipage}\par\medskip
+
+
+个性化沟通和正面价值均没有跨城一致的差异。评分支持不等于文本机制支持，故我方不能用“单房源必然更有人情味”代替测量结果。未观察到提及差异也不证明两个群体体验完全等价：规则可能漏检，评论有选择性，统计区间只覆盖部分不确定性。
+
+
+原悉尼参照由 AI 辅助盲标产生，350 条开发/参照项中的 118 条留出样本被后续研发复用；它不是全新的独立人类金标。新一轮准备 765 条双人盲标项，每城每房东最多一条，排除旧标注的 261 个房东，按 S/P 与英文/非英文分层。两份标签目前为空，没有把材料准备冒充人类实验完成。
+
+跨城规则的分类误差、语言误差、两阶段抽样变异与东京冲突隔离选择尚未完整进入回归区间。新增主题一律保持探索级别，不因名义显著或 BH 通过而自动升级为已验证的服务指标。
+
+
+\section{四城地域案例与当地文献}
+
+
+
+地域案例按各城主样本量最大的三个片区选择，而不是按显著性选择。片区内重复七个 X 结果，全部 84 个槽位一起探索性 BH。地理名称来自提供者清洗字段，尚未逐项匹配现行行政或土地用途边界。以下为统计区域案例，没有编造经营者访谈或评论引语。
+
+文献是问题导向的定向检索，不是系统综述。优先核对出版社、作者仓储与政府原文，明确研究年代和因变量。历史住房销售价格研究不能直接充当本轮夜间标价效应；法规仅提出选择机制，未通过许可证、执法或土地用途数据识别政策影响。
+
+
+\subsection{伦敦}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{伦敦主要片区的价格与总体评分}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{p{34mm}llrrr}
+\toprule
+片区 & 结局 & P−S [95\% CI] & q & N & H \\
+\midrule
+Westminster & 挂牌价 & +0.920 [-4.018, +6.112] & 1.0000 & 5520 & 1916 \\
+Westminster & 总体 & -0.159 [-0.197, -0.122] & <0.0001 & 5724 & 2297 \\
+Kensington/Chelsea & 挂牌价 & +1.921 [-4.063, +8.278] & 0.8061 & 3222 & 1330 \\
+Kensington/Chelsea & 总体 & -0.132 [-0.184, -0.081] & <0.0001 & 3321 & 1564 \\
+Camden & 挂牌价 & +3.065 [-2.826, +9.313] & 0.5079 & 2538 & 1176 \\
+Camden & 总体 & -0.196 [-0.243, -0.150] & <0.0001 & 2895 & 1550 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 价格为百分比，评分为分值；区间名义 95\%，q 对完整 84 槽位族校正。\end{minipage}
+\end{minipage}\par\medskip
+
+
+伦敦三个主要片区的价差区间跨零，总体评分方向支持 S。Quattrone 等将房源与人口普查及酒店分布联系，说明供给与社会经济区位结构需共同考察\cite{londonpaper}；其历史分布不能替代 2026 年结果。2026 年 6 月英国议会答复指出，符合 council-tax 等条件的住宅可获得每年最多 90 晚的规划豁免，超过需规划许可\cite{londonlaw}。本研究没有实际出租日数和许可匹配，不能据规模或可售日数判定违法。
+
+\subsection{悉尼}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{悉尼主要片区的价格与总体评分}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{p{34mm}llrrr}
+\toprule
+片区 & 结局 & P−S [95\% CI] & q & N & H \\
+\midrule
+Sydney & 挂牌价 & +4.162 [-0.708, +9.270] & 0.2002 & 3015 & 1194 \\
+Sydney & 总体 & -0.135 [-0.169, -0.100] & <0.0001 & 3143 & 1258 \\
+Waverley & 挂牌价 & +10.001 [+0.961, +19.851] & 0.0749 & 934 & 533 \\
+Waverley & 总体 & -0.096 [-0.147, -0.045] & 0.0008 & 968 & 574 \\
+Pittwater & 挂牌价 & 门槛失败 & 1.0000 & 561 & 359 \\
+Pittwater & 总体 & 门槛失败 & 1.0000 & 514 & 359 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 价格为百分比，评分为分值；区间名义 95\%，q 对完整 84 槽位族校正。\end{minipage}
+\end{minipage}\par\medskip
+
+
+悉尼的 Sydney 与 Waverley 评分方向支持 S；Waverley 的正挂牌价差在名义区间上排除零，但全地域族校正后未达 0.05。Pittwater 因 P 房东不足拒绝推断。Thackway 等研究显示 Airbnb 与悉尼住房市场关系存在空间异质性，但其因变量为住宅销售价格\cite{sydneypaper}，不能移作夜间标价机制。NSW 框架区分房东同住与非同住，Greater Sydney 非同住通常受 180 日上限，连续至少 21 日预订另有计日规则\cite{nsw}。平台整套标签不是法律分类，Pittwater 数据名称也需与现行地域对应；Byron 的规则不能直接套用。
+
+\subsection{曼谷}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{曼谷主要片区的价格与总体评分}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{p{34mm}llrrr}
+\toprule
+片区 & 结局 & P−S [95\% CI] & q & N & H \\
+\midrule
+Vadhana & 挂牌价 & +1.304 [-10.380, +14.513] & 1.0000 & 2014 & 575 \\
+Vadhana & 总体 & -0.027 [-0.112, +0.058] & 0.8061 & 1803 & 516 \\
+Huai Khwang & 挂牌价 & 门槛失败 & 1.0000 & 1756 & 310 \\
+Huai Khwang & 总体 & 门槛失败 & 1.0000 & 939 & 259 \\
+Khlong Toei & 挂牌价 & -7.244 [-18.846, +6.017] & 0.4917 & 1591 & 421 \\
+Khlong Toei & 总体 & 门槛失败 & 1.0000 & 1332 & 368 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 价格为百分比，评分为分值；区间名义 95\%，q 对完整 84 槽位族校正。\end{minipage}
+\end{minipage}\par\medskip
+
+
+全市挂牌折价在 Vadhana 和 Khlong Toei 的单独比较中区间跨零；Huai Khwang 因支持门槛失败，不能以全市平均关系描述每个旅游片区。Khotcharee 与 Fukushima 研究内城出租住房转为 Airbnb 的机制，区分公寓与共管公寓，并发现轨交邻近不构成统一解释\cite{bangkokpaper}。泰国 2023 年皇家公报的小规模住宿例外涉及最多 8 房、30 人以及检查和受理程序\cite{thailaw}；这里的住宿场所单位与账号 P 至少 5 套不相同。许可信息缺失，本文不以“不合法”解释低价。
+
+\subsection{东京}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{东京主要片区的价格与总体评分}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{p{34mm}llrrr}
+\toprule
+片区 & 结局 & P−S [95\% CI] & q & N & H \\
+\midrule
+Shinjuku Ku & 挂牌价 & -8.584 [-14.735, -1.990] & 0.0315 & 2520 & 892 \\
+Shinjuku Ku & 总体 & +0.043 [-0.014, +0.100] & 0.2846 & 2346 & 878 \\
+Sumida Ku & 挂牌价 & -11.303 [-17.522, -4.616] & 0.0036 & 1856 & 844 \\
+Sumida Ku & 总体 & -0.042 [-0.080, -0.004] & 0.0749 & 1711 & 815 \\
+Taito Ku & 挂牌价 & -9.776 [-16.429, -2.593] & 0.0240 & 1520 & 543 \\
+Taito Ku & 总体 & -0.029 [-0.082, +0.024] & 0.4966 & 1381 & 522 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 价格为百分比，评分为分值；区间名义 95\%，q 对完整 84 槽位族校正。\end{minipage}
+\end{minipage}\par\medskip
+
+
+东京新宿、墨田和台东的挂牌折价在探索性地域校正后保留，而总体评分方向不完全一致：新宿点估计为正且区间跨零。馬場与藤賀讨论各区民泊实施限制及土地利用差异\cite{tokyopaper}，支持逐区检查。国家住宅宿泊事業届出路径有每年 180 日上限\cite{japanlaw}，但不能施加给所有旅馆业许可住宿；新宿住居专用地域还限制星期一中午至星期五中午的实施\cite{shinjuku}。本研究没有逐套用途与许可匹配，不能据此声称规则造成折价。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{figure}\makeatother
+\includegraphics[width=0.98\linewidth,height=.76\textheight,keepaspectratio]{figures/regional_price.png}
+\caption{各城样本量前三片区的挂牌价关系。图中红字为门槛失败；未把失败绘成零。快照、样本、N/H 与来源标注见图。}
+\end{minipage}\par\medskip
+
+
+
+\section{预测模型与旅客偏好情景}
+
+
+
+预测任务检验规模字段是否提供额外信息，不识别规模的因果作用。M0 使用物理和区位变量，M1 加入规模组，M2 加入同期流程/表现字段。每个结局保持相同五折 GroupKFold，按房东划分，预处理仅在训练折拟合。线性 Ridge 与直方图梯度提升分别评估。M2 含可能的结果或中介，只能作同期描述性预测；本次主流水线没有将新增文本作为已验证未来特征。
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{同快照房东分组验证的预测性能}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llllll}
+\toprule
+结局 & 模型 & 规格 & RMSE & MAE & 相对M0的RMSE差 \\
+\midrule
+总体 & Ridge & M0 & 0.4171 & 0.2466 & +0.0000 \\
+总体 & Ridge & M1 & 0.4125 & 0.2420 & -0.0046 \\
+总体 & Ridge & M2 & 0.4016 & 0.2303 & -0.0155 \\
+总体 & 梯度提升 & M0 & 0.4163 & 0.2451 & +0.0000 \\
+总体 & 梯度提升 & M1 & 0.4110 & 0.2399 & -0.0053 \\
+总体 & 梯度提升 & M2 & 0.3995 & 0.2246 & -0.0168 \\
+价值 & Ridge & M0 & 0.4319 & 0.2597 & +0.0000 \\
+价值 & Ridge & M1 & 0.4272 & 0.2553 & -0.0047 \\
+价值 & Ridge & M2 & 0.4182 & 0.2458 & -0.0137 \\
+价值 & 梯度提升 & M0 & 0.4315 & 0.2583 & +0.0000 \\
+价值 & 梯度提升 & M1 & 0.4260 & 0.2531 & -0.0056 \\
+价值 & 梯度提升 & M2 & 0.4161 & 0.2411 & -0.0154 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 总体评分 N=70,916、H=33,389；价值评分 N=70,894、H=33,373。越小越好。各行是跨城组合预测，不混合不同币种价格。\end{minipage}
+\end{minipage}\par\medskip
+
+
+规模字段带来的误差改善有限，说明其提供部分信息但不能代替具体房屋特征。M2 改善较大也不能证明未来预测能力：同期公开表现可能已经编码了结局信息。另有城市留出迁移结果，跨城差异不等于时间外验证。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\makeatletter\def\@captype{table}\makeatother
+\caption{声明偏好下的局部选择情景}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+\toprule
+城市 & 偏好 & 可比层数 & S胜出份额 (\%) & P胜出份额 (\%) \\
+\midrule
+伦敦 & 预算 & 520 & 51.5 & 48.5 \\
+伦敦 & 清洁 & 520 & 55.6 & 44.4 \\
+伦敦 & 沟通 & 520 & 56.7 & 43.3 \\
+伦敦 & 等权 & 520 & 56.2 & 43.8 \\
+悉尼 & 预算 & 365 & 55.9 & 44.1 \\
+悉尼 & 清洁 & 365 & 52.5 & 47.5 \\
+悉尼 & 沟通 & 365 & 51.6 & 48.4 \\
+悉尼 & 等权 & 365 & 51.8 & 48.2 \\
+曼谷 & 预算 & 226 & 42.9 & 57.1 \\
+曼谷 & 清洁 & 226 & 49.1 & 50.9 \\
+曼谷 & 沟通 & 226 & 44.9 & 55.1 \\
+曼谷 & 等权 & 226 & 47.3 & 52.7 \\
+东京 & 预算 & 383 & 33.9 & 66.1 \\
+东京 & 清洁 & 383 & 37.3 & 62.7 \\
+东京 & 沟通 & 383 & 38.1 & 61.9 \\
+东京 & 等权 & 383 & 36.9 & 63.1 \\
+\bottomrule\end{tabular}
+\par\vspace{4pt}\begin{minipage}{0.97\linewidth}\footnotesize 目标维度权重 0.6，另两维各 0.2；等权时各为三分之一。并列按份额分配。只在有价且评分齐全的可比层内计算，非真实订房概率。\end{minipage}
+\end{minipage}\par\medskip
+
+
+选择情景使用挂牌价、清洁与沟通，在局部可比层内做标准化和 Pareto 分析。分层、评分缺失与权重都影响结果；没有真实住客选择或成交数据，故不能把“胜出份额”解释成推荐成功率、市场份额或福利。它只展示相同数据在不同声明偏好下的权衡。
+
+
+\section{本方论证、反驳与结论}
+
+
+\subsection{我方可以成立的主张}
+第一，伦敦与悉尼的价值、沟通和总体公开评分关系方向稳定；物理/区位调整、不同样本口径和重估权重后仍有支持。它为重视公开评分的旅客提供把 S 房源纳入对照的依据。第二，伦敦原始规模溢价在调整后大幅收窄，说明简单用经营规模推断价格或产品品质是不充分的。第三，部分片区评分方向与全市一致，但不必然延伸到所有片区。
+
+\subsection{我方必须承认的反证}
+东京和曼谷的挂牌折价支持对方的预算论据。悉尼价格对权重和可比总体敏感，不能将房源等权 X 的溢价概括为所有 S 房东更便宜。个性化沟通文本没有一致差异，故“人情味导致更高评分”的机制仍未验证。公开评分优势也可能受到住客选择、期望和未观察质量影响。
+
+\subsection{对规模化标准化观点的回应}
+标准化是经营方式假说，不能由房源数直接定义为已实现的服务质量。本研究清洁、入住与准确度没有支持 P 普遍占优；这使对方必须缩小其主张。与此同时，我方不能把对方的标准化主张失败，逻辑跳跃为“规模化必然更差、更危险”。未观察的真实事件不应出现在结论中。
+
+\subsection{最终立场}
+我方立场是有市场边界的公开体验比较：伦敦与悉尼的 S 房源在评分维度具有较稳固的观察性优势，可作为具体房源筛选的起点。旅行决策仍应同时核对片区、房屋配置、公开评价与标价。研究没有证明规模本身造成体验差异，也不支持全球统一的最优房东类型。
+
+
+\section{局限、证据等级与下一步}
+
+
+
+\textbf{识别限制。}四城单期横截面是非实验设计。控制、匹配、bootstrap 与敏感性不会自动解决未知混杂；不存在已验证的工具变量、政策外生变动或时间面板识别。
+
+\textbf{测量与选择。}挂牌价非成交价、评分为累计公开反馈；不同组缺价和缺评分可能非随机。快照时间有差异，地理坐标被模糊。东京冲突评论隔离尤其限制文本代表性。房东规模代理不等于公司或产权。
+
+\textbf{文本验证。}765 条新盲标尚未由真实编码者完成；AI 参照与复用留出集不提供独立金标保证。语言选择、分类误差及两阶段抽样误差没有完全传入回归不确定性。所有新主题仅为探索。
+
+\textbf{推断与多重性。}质量门槛失败意味着不能发布对应推断，非零效应的反面并不是零效应。多个探索族分别 BH 不提供全研究统一错误率保证。统计差异还需结合实际量级判断，微小评分差不能自动等于旅客可感知改善。
+
+\textbf{外部资料。}后续官方快照、独立人工标签、交易/取消/投诉工单、逐套许可证与土地用途都尚缺。下一步可在真实标签固定后评估各城、组别和语言的分类表现；获得新快照后才开展时间外验证。政策文献只能形成待检验机制，不以文化标签或个案代替证据。
+
+\clearpage\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}\raggedright
+\bibitem{ia}Inside Airbnb. Get the Data; Data Assumptions; Data Policies. 2026 年 9 月四城 listings / reviews，CC BY 4.0。 \href{https://insideairbnb.com/get-the-data/}{原文链接}。
+\bibitem{assumptions}Inside Airbnb. Data Assumptions：位置模糊、评论选择性与不可售日解释。 \href{https://insideairbnb.com/data-assumptions/}{原文链接}。
+\bibitem{londonpaper}Quattrone G. 等 (2016). Who Benefits from the Sharing Economy of Airbnb? 作者论文。 \href{https://arxiv.org/abs/1602.02238}{原文链接}。
+\bibitem{sydneypaper}Thackway, Ng, Lee, Shi, Pettit (2022). Spatial Variability of the Airbnb Effect. ISPRS International Journal of Geo-Information, 11(1), 65. \href{https://doi.org/10.3390/ijgi11010065}{原文链接}。
+\bibitem{bangkokpaper}Khotcharee, Fukushima (2023). The Conversion Tendency of Rental Housing to Airbnb Properties in inner Bangkok. Urban and Regional Planning Review, 10, 243 起。 \href{https://doi.org/10.14398/urpr.10.243}{原文链接}。
+\bibitem{tokyopaper}馬場かおり、藤賀雅人 (2023). 东京各区民泊实施限制与区位倾向（题名中译）. 日本建築学会技術報告集, 29, 1537 起。 \href{https://doi.org/10.3130/aijt.29.1537}{原文链接}。
+\bibitem{ovb}Cinelli C., Hazlett C. (2020). Making Sense of Sensitivity: Extending Omitted Variable Bias. Journal of the Royal Statistical Society, Series B. DOI: 10.1111/rssb.12348. \href{https://carloscinelli.com/files/Cinelli\%20and\%20Hazlett\%20-\%20Making\%20Sense\%20of\%20Sensitivity.pdf}{原文链接}。
+\bibitem{overlap}Li F., Morgan K. L., Zaslavsky A. M. (2018). Balancing Covariates via Propensity Score Weighting. Journal of the American Statistical Association. DOI: 10.1080/01621459.2016.1260466. \href{https://www2.stat.duke.edu/~fl35/papers/psweight_final.pdf}{原文链接}。
+\bibitem{londonlaw}UK Parliament (2026-06-30). London short-term lets: written answer to question 11673. 90 晚规划豁免及条件。 \href{https://questions-statements.parliament.uk/written-questions/detail/2026-06-22/11673/}{原文链接}。
+\bibitem{nsw}NSW Government (2024-02). Short-term Rental Accommodation Legislative Framework: FAQ, 第 3–4 页。 \href{https://www.planning.nsw.gov.au/sites/default/files/2024-02/stra-legislative-framework-faq.pdf}{原文链接}。
+\bibitem{japanlaw}Japan Tourism Agency. Private Lodging Business Act：届出住宅路径、180 日上限与地方条例。 \href{https://www.mlit.go.jp/kankocho/minpaku/overview/minpaku/law1_en.html}{原文链接}。
+\bibitem{shinjuku}新宿区. 住宅宿泊事业与新宿区规则（页面题名中译）：住居专用地域和实施时段。 \href{https://www.city.shinjuku.lg.jp/kenkou/eisei03_002086.html}{原文链接}。
+\bibitem{thailaw}Thailand Royal Gazette (2023-08-30). Ministerial Regulation No. 2, B.E. 2566, 第 1–2 页。小规模住宿例外的房数、人数及程序条件。 \href{https://ratchakitcha.soc.go.th/documents/140A052N0000000001200.pdf}{原文链接}。
+\end{thebibliography}
+
+\clearpage\appendix\begingroup\small\linespread{1.05}\selectfont\setlength{\parskip}{2pt}
+
+
+\section{复现与审阅附录}
+
+
+\subsection{执行范围与验收}
+
+主流水线运行标识：\texttt{5756c6c846da46642f21}。149 个公共/私有产物在独立 scratch 重算中逐字节一致；528 个模型槽位中 465 成功、63 失败。独立发布审计检查 56 个模型样本、141,810 条预测成员关系、156 个预测指标、40 个既有报告估计与 8 个独立 OLS 重建。
+
+补充实验保存 13,972 条 bootstrap 尝试记录、448 行遗漏混杂网格、84 个地域槽位、104 个文本槽位和 56 个开放程度槽位。地域 64 成功/20 失败，文本 90 成功/14 失败，开放程度 56 成功。遗漏混杂与地域三个 CSV 也由最终代码逐字节复算；bootstrap 和跨城文本未全量第二次重跑，另有产物与数值审计。
+
+最终研究代码测试 43 项通过。本文只重新组织已经执行的结果，不调整模型定义、不重抓数据、不产生新显著性。表格由 CSV 程序生成；图形使用相同系数及区间。PDF 是本次初审版排版，不改变统计证据等级。
+\subsection{来源哈希与文件定位}
+下列 SHA256 精确对应原始压缩文件。原始数据保持本地不可变且不随报告包分发。
+
+\noindent\textbf{伦敦} listings：\par{\scriptsize\ttfamily 8017870734a9bffa1b424937372e5f02\allowbreak f8c4a114e5060534d7423be5fd718b4c}\par
+
+\noindent reviews：\par{\scriptsize\ttfamily 5ad4821b953c594342b0f0bb0e6b3e6f\allowbreak 0962b5f7aad338819b6878c93941139d}\par
+
+\noindent\textbf{悉尼} listings：\par{\scriptsize\ttfamily 06bbd629fbe93d9da1f2163e82d584a5\allowbreak 8738a53d7897d5c081f665aadc4e3c55}\par
+
+\noindent reviews：\par{\scriptsize\ttfamily 5cb26a8a226f8d0dbcb3d6a3707e51e8\allowbreak f298be5fe67527658e1db03a0e5b8667}\par
+
+\noindent\textbf{曼谷} listings：\par{\scriptsize\ttfamily 87520f84e8ca495f6d48ae144685838c\allowbreak 62d17e618e346e9c5e103120232a1f31}\par
+
+\noindent reviews：\par{\scriptsize\ttfamily d6dbc2222c4d3563a76604f15e188864\allowbreak 256980053d455ca91d51bd4d05bc93eb}\par
+
+\noindent\textbf{东京} listings：\par{\scriptsize\ttfamily 02cf42d1c82a72eea579f0a8156ced39\allowbreak e83763f1bdc0b72452b092f70429838b}\par
+
+\noindent reviews：\par{\scriptsize\ttfamily b41b088b5604b80f93e4582080ec6939\allowbreak 78597d9340e70239f03d0a84070eea50}\par
+
+
+\subsection{可复核附件与阅读顺序}
+项目根目录内，主系数为 \path{reports/runs/} 下对应运行目录的 \path{coefficients.csv}，包括每行的样本、房东数、样本哈希、模型类型和失败原因。补充表位于 \path{reports/supplement/} 的 \path{bootstrap/}、\path{structural/}、\path{text/} 和 \path{availability/}。\path{audit.json} 与 \path{replay.json} 保存验证状态。
+
+数据登记见 \path{docs/source_register.md}；详细执行、故障及外部条件见 \texttt{docs/}补充实验执行记录\texttt{.md}；当地文献核对范围见 \texttt{docs/}地域文献检索记录\texttt{.md}；人工交接见 \texttt{docs/}独立人工验证交接\texttt{.md}。报告包内的清单记录生成脚本与输入表哈希。
+
+建议初审依次核对：本方主张是否超过可观察指标；X 与 O 是否被正确区分；失败、空结果和地域反证是否充分呈现；未完成人工和时间外验证是否明确；政策背景是否被误写为因果机制。对某一表格的修改应回到源 CSV 和方法定义，不能仅修改展示数字。
+\endgroup
+\end{document}

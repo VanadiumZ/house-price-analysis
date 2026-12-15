@@ -205,8 +205,8 @@ def main():
               '本轮 bootstrap 若门槛未通过，必须把它当作重叠比较不稳定的证据；不能用已经得到的主回归显著性掩盖。'
               '独立人工验证未完成前，新增跨城主题仍只用于提出解释线索。', '',
               '## 8. 文档、复算与外部条件', '',
-              f'- [本轮结构化主模型完整结果](../runs/{replay["run_id"]}/coefficients.csv)：528 个槽位，含 63 个明确记录的失败。',
-              f'- [本轮预测指标](../runs/{replay["run_id"]}/ml_metrics.csv)：按房东划分；同快照预测不是未来预测。',
+              f'- [本轮结构化主模型完整结果](../evidence/{replay["run_id"]}/coefficients.csv)：528 个槽位，含 63 个明确记录的失败。',
+              f'- [本轮预测指标](../evidence/{replay["run_id"]}/ml_metrics.csv)：按房东划分；同快照预测不是未来预测。',
               '- [上一轮 112 个样本和权重敏感性模型](../rigorous_review/sensitivity.csv)',
               '- [四城全部来源 SHA 登记](../../docs/source_register.md)',
               '- [补充实验独立审计](../supplement/audit.json)',
@@ -251,7 +251,14 @@ def main():
     fig.tight_layout(rect=(0, .08, 1, 1))
     fig.savefig(OUT / 'regional_price.png', dpi=180)
     plt.close(fig)
-    artifacts = {str(p.relative_to(ROOT)): file_sha256(p) for p in [path, OUT / 'regional_price.png',
+    # Keep published tables separate from the pipeline's atomic run directory.
+    from shutil import copyfile
+    export = ROOT / 'reports/evidence' / replay['run_id']
+    export.mkdir(parents=True, exist_ok=True)
+    tables = [export / name for name in ('coefficients.csv', 'ml_metrics.csv')]
+    for table in tables:
+        copyfile(ROOT / 'reports/runs' / replay['run_id'] / table.name, table)
+    artifacts = {str(p.relative_to(ROOT)): file_sha256(p) for p in [*tables, path, OUT / 'regional_price.png',
                  ROOT / 'reports/member_A/补充实验论证.md', ROOT / 'reports/member_B/补充实验论证.md']}
     inputs = {str(p.relative_to(ROOT)): file_sha256(p) for p in OUT.rglob('*.csv')}
     inputs.update({str(p.relative_to(ROOT)): file_sha256(p) for p in [OUT / 'replay.json', OUT / 'audit.json',

@@ -1,0 +1,20 @@
+{
+  "city": "bangkok",
+  "snapshot": "2026-09-22",
+  "eligible_listings_by_arm": {
+    "P": 5090,
+    "S": 772
+  },
+  "sampled_listings_by_arm": {
+    "P": 600,
+    "S": 600
+  },
+  "sampled_comments": 12971,
+  "sampled_english_comments": 8468,
+  "human_packet_N": 200,
+  "human_packet_hosts": 200,
+  "previously_annotated_hosts_excluded": 261,
+  "annotation_status": "awaiting independent humans",
+  "sampling": "S/P-stratified SRS of <=600 listings; <=20 cleaned comments per listing",
+  "language_estimand": "HT-weighted eligible main-sample recent comments; estimated not census"
+}

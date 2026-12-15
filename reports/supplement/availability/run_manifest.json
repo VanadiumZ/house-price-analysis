@@ -1,0 +1,10 @@
+{
+  "source_run": "3f3dcf8ba3904f9be12d",
+  "source_manifest_sha256": "5e88d2fae6f3256563766af12ad9252f902b6da1fc2957f852e9ffbdf0169c68",
+  "script_sha256": "04a6fbf97bd4404956baa95177f1e174b82e35293be66418091fa4c7fa11be72",
+  "config_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+  "artifacts": {
+    "models.csv": "b9f610bca502bdd5fc5d2f16ec8373f8c103ec71ac9ed5c71ec43f9fdba58d64",
+    "sample_flow.csv": "1b2323139af7080d48fc7958d6c0d3a7cb7353be933cad602abaf26101f79d3d"
+  }
+}

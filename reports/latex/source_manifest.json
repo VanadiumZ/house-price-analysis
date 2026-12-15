@@ -1,0 +1,36 @@
+{
+  "run_id": "5756c6c846da46642f21",
+  "script_sha256": "97cf7e9c4f588a3e6a1474fc18fbb33d928e4c6d1ff27837d503ac8ae4bca008",
+  "inputs": {
+    "reports/supplement/audit.json": "ef04ca3ad495ac6fcad379eba3f81ac6e5d14d9aa21f1c65bd6bd0e43e8bd57c",
+    "reports/supplement/review_source_manifest.json": "7efedf48865b26f8dd0c9afcb777e2fa47e5c3588ba1837f73802cd02595aa69",
+    "reports/runs/5756c6c846da46642f21/run_manifest.json": "bc37513b2a485d6707ab4f35d394a0aaacf7a5216c77cb24716520389cfdb7ad",
+    "reports/supplement/regional_price.png": "e81a4aec92531469d3af423b11322f2a9cf1dd59e7d326489bd986a63c5242bb",
+    "config/analysis.yml": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "reports/runs/5756c6c846da46642f21/coefficients.csv": "dd305c962aa421c2eb640993cd338887975d753c7d455902d4fac651adf52884",
+    "reports/shared/audit_summary.csv": "9c0b1a5b6007d91d8e5f769765d5bc5438f68b1c7cd7b50d053c05abc58cd4a0",
+    "reports/rigorous_review/sensitivity.csv": "ff968ba75179568503df438b18806051a3caba395c82e105ec77c899d1f2f1ce",
+    "reports/supplement/bootstrap/london/bootstrap_summary.csv": "56baa9f9c1aad13725ee3ad4af0fa1f1d9a27144cf47913215e6d5559364ff5c",
+    "reports/supplement/bootstrap/sydney/bootstrap_summary.csv": "552832151295ae53ef41903ee1bd0882b4fca69476339a5caf339adb362fed43",
+    "reports/supplement/bootstrap/bangkok/bootstrap_summary.csv": "571157b6d2873bd4f720473ba91b5a3d0d80533cf9a5713e2c14da59e4c45cbf",
+    "reports/supplement/bootstrap/tokyo/bootstrap_summary.csv": "f8e783e901254f8e453627b1ef24b6fdc471534af2f802d1a8cf44f1b4a9a56f",
+    "reports/supplement/structural/regional_models.csv": "d1001f7fcae46d606b2a59f35c85d1332bcc5be35de3eb775e49885219c68409",
+    "reports/supplement/structural/omitted_confounder_grid.csv": "38e1b666e06266df7634180c0f46c729de416e014b0de15841c7a1486f6583c2",
+    "reports/supplement/text/all_topic_differences.csv": "d3531607328db2365d6ab7a2281761fc44e841d659a120f3fa5010cd290edf4a",
+    "reports/supplement/availability/models.csv": "b9f610bca502bdd5fc5d2f16ec8373f8c103ec71ac9ed5c71ec43f9fdba58d64",
+    "reports/runs/5756c6c846da46642f21/ml_metrics.csv": "1046b084d55e374c9d034f776dde92a16a2fb43b228b7c979f19cd3274dc3778",
+    "reports/supplement/text/london/language_estimates.csv": "04125b7656b9e10c9d32dda8d4bb285fef3240dd98cfe75368dbef14c8818e93",
+    "reports/supplement/text/sydney/language_estimates.csv": "f877c3f14eb7ad9d4ef2d4e47cead809a75682cd736160a6f4f6337e20d54873",
+    "reports/supplement/text/bangkok/language_estimates.csv": "d03309fb5a0fe3bd6687ddafb6e3cfcb6c13ab58a258cb5c010a1647c0728989",
+    "reports/supplement/text/tokyo/language_estimates.csv": "204fe28b16281817e17e11ab9d39663ca715068a177e82a62e3856f0a106a151",
+    "reports/runs/5756c6c846da46642f21/london/choice_scenarios.csv": "8046b3635565905e6dd274e3a8fa446aa9c6a2bd82cf5d3e1871a065031d2464",
+    "reports/runs/5756c6c846da46642f21/sydney/choice_scenarios.csv": "fafc4af2a035a30e872bc9d7dee9b0c9ecef68394afca9c203dc3ebb4ddcce4c",
+    "reports/runs/5756c6c846da46642f21/bangkok/choice_scenarios.csv": "927bdbade55b7cf31ee98ce851b8d4febe5ea33d6ff25d2c418e7c58ab9f75f3",
+    "reports/runs/5756c6c846da46642f21/tokyo/choice_scenarios.csv": "6647311d06cc617baf1738ddb5e9fdd77bc68c263a586d641c89694251945ea4"
+  },
+  "sources": "Inside Airbnb official local snapshots; no raw data republished",
+  "outputs": {
+    "reports/latex/member_B/report_B.tex": "2dbd4a2b3202750b1cf26147804397b860a0ed7c3e11f754ec29dda98268a633",
+    "reports/latex/member_A/report_A.tex": "435bb2534d4187bec881343f5f5bae1a389a8ad0d0177ac16ff8ac4815591820"
+  }
+}

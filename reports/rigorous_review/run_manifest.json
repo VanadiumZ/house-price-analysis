@@ -1,0 +1,122 @@
+{
+  "run_id": "964bb4e3f3abfd5fd2ad",
+  "python": "3.12.3",
+  "packages": {
+    "pandas": "2.3.3",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "duckdb": "1.5.6",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "airbnb-host-comparison": "0.1.0"
+  },
+  "baseline_run": "2203eec3bd339868a5d1",
+  "sources": {
+    "bangkok": {
+      "listings": {
+        "url": "https://data.insideairbnb.com/thailand/central-thailand/bangkok/2026-09-22/data/listings.csv.gz",
+        "sha256": "87520f84e8ca495f6d48ae144685838c62d17e618e346e9c5e103120232a1f31",
+        "bytes": 18669910,
+        "file": "data/raw/bangkok/2026-09-22/listings.csv.gz",
+        "snapshot_date": "2026-09-22",
+        "license": "Inside Airbnb CC BY 4.0"
+      },
+      "approved_outcomes": [
+        "price_local",
+        "review_scores_accuracy",
+        "review_scores_checkin",
+        "review_scores_cleanliness",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_rating",
+        "review_scores_value"
+      ],
+      "role": "secondary",
+      "currency": "THB"
+    },
+    "london": {
+      "listings": {
+        "url": "https://data.insideairbnb.com/united-kingdom/england/london/2026-09-17/data/listings.csv.gz",
+        "sha256": "8017870734a9bffa1b424937372e5f02f8c4a114e5060534d7423be5fd718b4c",
+        "bytes": 48282891,
+        "file": "data/raw/london/2026-09-17/listings.csv.gz",
+        "snapshot_date": "2026-09-17",
+        "license": "Inside Airbnb CC BY 4.0"
+      },
+      "approved_outcomes": [
+        "price_local",
+        "review_scores_accuracy",
+        "review_scores_checkin",
+        "review_scores_cleanliness",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_rating",
+        "review_scores_value"
+      ],
+      "role": "secondary",
+      "currency": "GBP"
+    },
+    "sydney": {
+      "listings": {
+        "url": "https://data.insideairbnb.com/australia/nsw/sydney/2026-09-16/data/listings.csv.gz",
+        "sha256": "06bbd629fbe93d9da1f2163e82d584a58738a53d7897d5c081f665aadc4e3c55",
+        "bytes": 12747164,
+        "file": "data/raw/sydney/2026-09-16/listings.csv.gz",
+        "snapshot_date": "2026-09-16",
+        "license": "Inside Airbnb CC BY 4.0"
+      },
+      "approved_outcomes": [
+        "price_local",
+        "review_scores_accuracy",
+        "review_scores_checkin",
+        "review_scores_cleanliness",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_rating",
+        "review_scores_value"
+      ],
+      "role": "primary",
+      "currency": "AUD"
+    },
+    "tokyo": {
+      "listings": {
+        "url": "https://data.insideairbnb.com/japan/kant%C5%8D/tokyo/2026-09-25/data/listings.csv.gz",
+        "sha256": "02cf42d1c82a72eea579f0a8156ced39e83763f1bdc0b72452b092f70429838b",
+        "bytes": 24116816,
+        "file": "data/raw/tokyo/2026-09-25/listings.csv.gz",
+        "snapshot_date": "2026-09-25",
+        "license": "Inside Airbnb CC BY 4.0"
+      },
+      "approved_outcomes": [
+        "price_local",
+        "review_scores_accuracy",
+        "review_scores_checkin",
+        "review_scores_cleanliness",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_rating",
+        "review_scores_value"
+      ],
+      "role": "secondary",
+      "currency": "JPY"
+    }
+  },
+  "config_sha256": {
+    "cities.yml": "ac5f2b96fab64c78b5bf65e9c6d066151c82fe968597b0b9901c8cde8b08add2",
+    "analysis.yml": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "approved_cities.yml": "526740fec27759916f2ee82f8e97705d2c0da75be163fc1ee23fb5ebaf3606a7"
+  },
+  "module_sha256": "964bb4e3f3abfd5fd2ada7ec4a2f326bf43bd0873960c9044d3cfbfd2bd61900",
+  "text_input_sha256": "2a4df6c14b77db33ce4b8d3c7b1a3704afd8ca7b489390779755357e9cbe482b",
+  "artifacts": {
+    "rebuild_checks.csv": "2e783155710b1c3d0e7336ae7755f3ef96ee1b8620955a0a0ed6e9c9599c9a5e",
+    "sensitivity.csv": "ff968ba75179568503df438b18806051a3caba395c82e105ec77c899d1f2f1ce",
+    "text_validation_intervals.csv": "f83fa8a4251b51e157801676876633193040395c1fb25d54f97e61e76924920c",
+    "全流程严谨报告.md": "39a21b061fbf1c72b1d75fcbf5304ade53218b457977676b6f75ff421a6a2c97"
+  },
+  "successful_models": 112,
+  "failed_models": 0,
+  "baseline_anchors_verified": 28
+}
