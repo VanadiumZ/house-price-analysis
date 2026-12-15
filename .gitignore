@@ -35,3 +35,16 @@ __pycache__/
 
 /reports/deep_dive/
 /reports/literature_extension/
+
+/reports/rigorous_review_initial/
+
+# TeX intermediates; keep final manuscripts, PDFs and source bundles.
+/reports/latex/member_*/*.aux
+/reports/latex/member_*/*.toc
+/reports/latex/member_*/*.out
+/reports/latex/member_*/*.log
+
+# Local execution logs, machine-specific provenance and PDF previews
+/reports/supplement/logs/
+/reports/supplement/review_source_manifest.json
+/reports/latex/previews/
