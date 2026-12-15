@@ -74,18 +74,27 @@ def _moments(values: pd.Series, weights: pd.Series) -> tuple[float, float]:
 
 
 def balance(frame: pd.DataFrame, weights: pd.Series | None = None) -> pd.DataFrame:
-    arms = frame.host_scale
-    weights = pd.Series(1., index=frame.index) if weights is None else weights
-    rows = []
-    for name, values in indicators(frame).items():
-        single, single_variance = _moments(values[arms.eq("S")], weights[arms.eq("S")])
-        professional, professional_variance = _moments(values[arms.eq("P")], weights[arms.eq("P")])
-        denominator = np.sqrt((single_variance + professional_variance) / 2)
-        difference = professional - single
-        if denominator == 0:
-            smd = np.copysign(np.inf, difference) if difference != 0 else 0.
-        else:
-            smd = difference / denominator
-        rows.append({"covariate": name, "mean_S": single, "mean_P": professional,
-                     "difference_P_S": difference, "smd": smd})
-    return pd.DataFrame(rows)
+    """Vectorized weighted moments with the same missing-value policy."""
+    weights = pd.Series(1., index=frame.index) if weights is None else weights.reindex(frame.index)
+    values = indicators(frame)
+    array = values.to_numpy(dtype=float, na_value=np.nan)
+    means, variances = {}, {}
+    for group in ("S", "P"):
+        mask = frame.host_scale.eq(group).to_numpy(dtype=bool)
+        x = array[mask]
+        w = weights.to_numpy(dtype=float)[mask, None]
+        observed = np.isfinite(x)
+        totals = np.sum(np.where(observed, w, 0.), axis=0)
+        sums = np.sum(np.where(observed, x, 0.) * w, axis=0)
+        mean = np.divide(sums, totals, out=np.full(len(values.columns), np.nan), where=totals > 0)
+        squared = np.where(observed, x - mean, 0.) ** 2
+        variance = np.divide(np.sum(squared * w, axis=0), totals,
+                             out=np.full(len(values.columns), np.nan), where=totals > 0)
+        means[group], variances[group] = mean, variance
+    difference = means["P"] - means["S"]
+    denominator = np.sqrt((variances["S"] + variances["P"]) / 2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        smd = difference / denominator
+    smd[(denominator == 0) & (difference == 0)] = 0.
+    return pd.DataFrame({"covariate": values.columns, "mean_S": means["S"],
+                         "mean_P": means["P"], "difference_P_S": difference, "smd": smd})

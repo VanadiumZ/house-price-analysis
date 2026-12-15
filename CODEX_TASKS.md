@@ -74,3 +74,20 @@ Execution used independent blinded AI coding and adjudication under D013. Result
 ## REQUIRED task completion response from Codex
 
 > Task ID; change summary; files changed; CLI executed and exit statuses; pytest/ruff status; actual data sources and hashes; real output paths and sample N (if data exists); assumptions/bugs/blockers; the next unlocked task. Do not mark a task complete because code exists if it has not been tested.
+
+## Phase 8 — rigorous workflow review (2026-11-24)
+
+- [x] P8-01 Reverify raw hashes, replay the baseline, and independently rebuild listing cleaning.
+- [x] P8-02 Run declared host-weight, dominant-host and joint-observation sensitivity models with full denominators.
+- [x] P8-03 Audit group-specific text validation uncertainty and explicitly downgrade reused AI-reference holdout evidence.
+- [x] P8-04 Produce a reproducible consolidated Chinese report and symmetric A/B evidence briefs with remaining blockers.
+
+## Phase 9 — fill gaps and regional case studies (2026-11-25)
+
+- [x] P9-01 Acquire and audit missing official reviews; inventory available temporal snapshots.
+- [x] P9-02 Refit propensity within host-cluster bootstrap; evaluate omitted-confounder sensitivity.
+- [x] P9-03 Cross-city text coverage and exploratory measurement; prepare genuinely new host-disjoint human-validation packets.
+- [x] P9-04 Verify local policy and academic sources; compute regional case comparisons under a frozen rule; execute E11 availability sensitivity.
+- [x] P9-05 Final end-to-end replay, reports, reproducibility and explicit external blockers.
+
+P9 completion means the declared computations and documentation are executed. Independent human annotation, future-snapshot labels and remote CI remain external conditions, explicitly uncompleted in the final report.

@@ -54,8 +54,11 @@ def download_source(
     *,
     root: Path = DEFAULT_REPO_ROOT,
     confirm: bool = False,
+    timeout: int = 60,
 ) -> dict:
     """Fetch and verify compressed bytes, and publish without overwriting a cached source."""
+    if not 1 <= timeout <= 3600:
+        raise ValueError("Download timeout must be 1..3600 seconds")
     cities = load_cities(root)
     path = source_path(root, city, kind, cities)
     url = cities[city]["files"][kind]
@@ -84,7 +87,7 @@ def download_source(
                 return {"status": "already_exists_skipped", "city": city, "kind": kind,
                         "path": str(path), "sha256": file_sha256(path)}
             request = urllib.request.Request(url, headers={"User-Agent": "AirbnbResearch/0.1"})
-            with urllib.request.build_opener(_DirectOnly()).open(request, timeout=60) as response:
+            with urllib.request.build_opener(_DirectOnly()).open(request, timeout=timeout) as response:
                 if "html" in response.headers.get("Content-Type", "").lower():
                     raise SourceDownloadError(f"Source returned HTML: {url}")
                 shutil.copyfileobj(response, output, length=1024 * 1024)

@@ -26,6 +26,7 @@ cities:
     - review_scores_location
     - review_scores_rating
     - review_scores_value
+    reviews_sha256: 5ad4821b953c594342b0f0bb0e6b3e6f0962b5f7aad338819b6878c93941139d
   bangkok:
     role: secondary
     analysis_sha256: c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35
@@ -39,6 +40,7 @@ cities:
     - review_scores_location
     - review_scores_rating
     - review_scores_value
+    reviews_sha256: d6dbc2222c4d3563a76604f15e188864256980053d455ca91d51bd4d05bc93eb
   tokyo:
     role: secondary
     analysis_sha256: c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35
@@ -52,3 +54,4 @@ cities:
     - review_scores_location
     - review_scores_rating
     - review_scores_value
+    reviews_sha256: b41b088b5604b80f93e4582080ec693978597d9340e70239f03d0a84070eea50

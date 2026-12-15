@@ -19,6 +19,7 @@ def _parser() -> argparse.ArgumentParser:
     download = commands.add_parser("download", help="One-time download from the official manifest")
     download.add_argument("--city", required=True)
     download.add_argument("--kind", required=True, choices=["listings", "reviews"])
+    download.add_argument("--timeout", type=int, default=60, help="Socket timeout seconds (1..3600)")
     download.add_argument("--confirm", action="store_true", help="Explicitly opt into network download")
 
     audit = commands.add_parser("audit", help="Audit local sources only")
@@ -66,7 +67,7 @@ def _execute(args, root: Path):
             output.append(f"{city:12s} {meta['snapshot_date']} {' '.join(statuses)}")
         return "\n".join(output)
     if command == "download":
-        data = download_source(args.city, args.kind, root=root, confirm=args.confirm)
+        data = download_source(args.city, args.kind, root=root, confirm=args.confirm, timeout=args.timeout)
         return json.dumps(data, ensure_ascii=False, indent=2)
     if command == "audit" and not args.all_core:
         quality, summary = audit_city(args.city, root=root, review_language=args.review_language)
