@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "scale_estimates": 128,
+  "scale_passed": 128,
+  "decomposition_rows": 48,
+  "previous_x_anchors_verified": 8,
+  "city_rating_bounds": 4,
+  "vocabulary_estimates": 16,
+  "proxy_validation_rows": 9,
+  "figures": 4
+}

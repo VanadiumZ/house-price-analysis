@@ -1,0 +1,17 @@
+{
+  "source_run": "171e72c3708d8d68fb17",
+  "annotation_run": "e0013ab707f9564c9819",
+  "annotation_source": "ai_assisted",
+  "e6_manifest_sha256": "27d106fa003415870b55048b4e392a111bc921850b90a7506c54267cc5f003f5",
+  "lexicon_sha256": "0aabac74cd95def2dbedc04ce55e39698d91113ffadb6d86b87dd337c4d2184d",
+  "script_sha256": "e257029e488d1ecf5cd88246324705ad6ad7f1d870a6e5fd81b4b2f0f074e23d",
+  "nltk_version": "3.10.4",
+  "corpus_english_reviews": {
+    "365": 193810,
+    "180": 90659
+  },
+  "artifacts": {
+    "classifier_checks.csv": "7954c8a7ecafb525346c7a5980a6593590342b66615faa8e01b3e51e24f441bc",
+    "text_effects.csv": "d2e8902a43d4d0aca4381930021604183346456a1ea2793bc16f709b11b724ac"
+  }
+}

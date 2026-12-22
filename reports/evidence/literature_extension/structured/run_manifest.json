@@ -1,0 +1,14 @@
+{
+  "source_run": "2203eec3bd339868a5d1",
+  "input_hashes": {
+    "reports/runs/2203eec3bd339868a5d1/run_manifest.json": "69aa830019e03f83347ae6f478cb8d50ea46e12d7534ca4893534e161fb0c04c",
+    "config/analysis.yml": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35"
+  },
+  "script_sha256": "f0883fc9a0f2bcf7bba82575ce54a7800e6b52c74df864ba87ba424b6944d018",
+  "artifacts": {
+    "decomposition.csv": "bb5ba1fc15edd0f22d2fb5c2f6c6c9819ceabaea6b901da025c58a948a261768",
+    "rating_bounds.csv": "363ea155be609b474b2fdbe4caac62ed2514db7e9ac1a7fcb3d1754ec3bc6b20",
+    "rating_visibility.csv": "a41cfe6d12359e07849f1eeebd077e3460dfedd5b659178ffc26254010d046df",
+    "scale_effects.csv": "a1fc22d86a8db97082c212ea22297577dd9b3be779fc72fa49f7fb66acd9873d"
+  }
+}

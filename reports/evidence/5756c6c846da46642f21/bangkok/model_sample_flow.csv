@@ -1,0 +1,13 @@
+stage,N_listings,N_hosts,N_S,N_M,N_P,N_unknown
+full,30922,7989,4503,5605,20814,0
+entire_home,20811,5339,2953,3262,14596,0
+valid_minimum_nights,20809,5339,2953,3262,14594,0
+main,10518,3083,1446,1732,7340,0
+price_local,10114,2892,1312,1641,7161,0
+review_scores_rating,8187,2450,973,1477,5737,0
+review_scores_value,8186,2449,973,1476,5737,0
+review_scores_communication,8186,2449,973,1476,5737,0
+review_scores_cleanliness,8186,2449,973,1476,5737,0
+review_scores_checkin,8186,2449,973,1476,5737,0
+review_scores_accuracy,8187,2450,973,1477,5737,0
+review_scores_location,8186,2449,973,1476,5737,0

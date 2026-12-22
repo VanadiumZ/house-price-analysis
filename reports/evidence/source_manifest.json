@@ -1,0 +1,122 @@
+{
+  "london": {
+    "listings": {
+      "url": "https://data.insideairbnb.com/united-kingdom/england/london/2026-09-17/data/listings.csv.gz",
+      "sha256": "8017870734a9bffa1b424937372e5f02f8c4a114e5060534d7423be5fd718b4c",
+      "bytes": 48282891,
+      "file": "data/raw/london/2026-09-17/listings.csv.gz",
+      "snapshot_date": "2026-09-17",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "reviews": {
+      "url": "https://data.insideairbnb.com/united-kingdom/england/london/2026-09-17/data/reviews.csv.gz",
+      "sha256": "5ad4821b953c594342b0f0bb0e6b3e6f0962b5f7aad338819b6878c93941139d",
+      "bytes": 287117053,
+      "file": "data/raw/london/2026-09-17/reviews.csv.gz",
+      "snapshot_date": "2026-09-17",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "analysis_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "missing_core_fields": [],
+    "approved_outcome_candidates": [
+      "price",
+      "review_scores_accuracy",
+      "review_scores_checkin",
+      "review_scores_cleanliness",
+      "review_scores_communication",
+      "review_scores_location",
+      "review_scores_rating",
+      "review_scores_value"
+    ]
+  },
+  "sydney": {
+    "listings": {
+      "url": "https://data.insideairbnb.com/australia/nsw/sydney/2026-09-16/data/listings.csv.gz",
+      "sha256": "06bbd629fbe93d9da1f2163e82d584a58738a53d7897d5c081f665aadc4e3c55",
+      "bytes": 12747164,
+      "file": "data/raw/sydney/2026-09-16/listings.csv.gz",
+      "snapshot_date": "2026-09-16",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "reviews": {
+      "url": "https://data.insideairbnb.com/australia/nsw/sydney/2026-09-16/data/reviews.csv.gz",
+      "sha256": "5cb26a8a226f8d0dbcb3d6a3707e51e8f298be5fe67527658e1db03a0e5b8667",
+      "bytes": 87294835,
+      "file": "data/raw/sydney/2026-09-16/reviews.csv.gz",
+      "snapshot_date": "2026-09-16",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "analysis_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "missing_core_fields": [],
+    "approved_outcome_candidates": [
+      "price",
+      "review_scores_accuracy",
+      "review_scores_checkin",
+      "review_scores_cleanliness",
+      "review_scores_communication",
+      "review_scores_location",
+      "review_scores_rating",
+      "review_scores_value"
+    ]
+  },
+  "bangkok": {
+    "listings": {
+      "url": "https://data.insideairbnb.com/thailand/central-thailand/bangkok/2026-09-22/data/listings.csv.gz",
+      "sha256": "87520f84e8ca495f6d48ae144685838c62d17e618e346e9c5e103120232a1f31",
+      "bytes": 18669910,
+      "file": "data/raw/bangkok/2026-09-22/listings.csv.gz",
+      "snapshot_date": "2026-09-22",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "reviews": {
+      "url": "https://data.insideairbnb.com/thailand/central-thailand/bangkok/2026-09-22/data/reviews.csv.gz",
+      "sha256": "d6dbc2222c4d3563a76604f15e188864256980053d455ca91d51bd4d05bc93eb",
+      "bytes": 91904300,
+      "file": "data/raw/bangkok/2026-09-22/reviews.csv.gz",
+      "snapshot_date": "2026-09-22",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "analysis_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "missing_core_fields": [],
+    "approved_outcome_candidates": [
+      "price",
+      "review_scores_accuracy",
+      "review_scores_checkin",
+      "review_scores_cleanliness",
+      "review_scores_communication",
+      "review_scores_location",
+      "review_scores_rating",
+      "review_scores_value"
+    ]
+  },
+  "tokyo": {
+    "listings": {
+      "url": "https://data.insideairbnb.com/japan/kant%C5%8D/tokyo/2026-09-25/data/listings.csv.gz",
+      "sha256": "02cf42d1c82a72eea579f0a8156ced39e83763f1bdc0b72452b092f70429838b",
+      "bytes": 24116816,
+      "file": "data/raw/tokyo/2026-09-25/listings.csv.gz",
+      "snapshot_date": "2026-09-25",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "reviews": {
+      "url": "https://data.insideairbnb.com/japan/kant%C5%8D/tokyo/2026-09-25/data/reviews.csv.gz",
+      "sha256": "b41b088b5604b80f93e4582080ec693978597d9340e70239f03d0a84070eea50",
+      "bytes": 231135939,
+      "file": "data/raw/tokyo/2026-09-25/reviews.csv.gz",
+      "snapshot_date": "2026-09-25",
+      "license": "Inside Airbnb CC BY 4.0"
+    },
+    "analysis_sha256": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "missing_core_fields": [],
+    "approved_outcome_candidates": [
+      "price",
+      "review_scores_accuracy",
+      "review_scores_checkin",
+      "review_scores_cleanliness",
+      "review_scores_communication",
+      "review_scores_location",
+      "review_scores_rating",
+      "review_scores_value"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+stage,N_listings,N_hosts,N_S,N_M,N_P,N_unknown,city,snapshot_date,currency,dataset_kind
+full,30922,7989,4503,5605,20814,0,bangkok,2026-09-22,THB,official
+entire_home,20811,5339,2953,3262,14596,0,bangkok,2026-09-22,THB,official
+valid_minimum_nights,20809,5339,2953,3262,14594,0,bangkok,2026-09-22,THB,official
+main,10518,3083,1446,1732,7340,0,bangkok,2026-09-22,THB,official
+full,91954,51348,40964,19854,31136,0,london,2026-09-17,GBP,official
+entire_home,61074,34055,26624,10594,23856,0,london,2026-09-17,GBP,official
+valid_minimum_nights,61073,34055,26624,10594,23855,0,london,2026-09-17,GBP,official
+main,45799,24347,18158,8042,19599,0,london,2026-09-17,GBP,official
+full,20833,9769,7634,3764,9435,0,sydney,2026-09-16,AUD,official
+entire_home,16445,8174,6423,2745,7277,0,sydney,2026-09-16,AUD,official
+valid_minimum_nights,16439,8173,6422,2744,7273,0,sydney,2026-09-16,AUD,official
+main,12257,5586,4051,2203,6003,0,sydney,2026-09-16,AUD,official
+full,35970,7045,2900,6476,26594,0,tokyo,2026-09-25,JPY,official
+entire_home,30234,6111,2486,5387,22361,0,tokyo,2026-09-25,JPY,official
+valid_minimum_nights,19573,5604,2485,4014,13074,0,tokyo,2026-09-25,JPY,official
+main,15182,5365,2407,3465,9310,0,tokyo,2026-09-25,JPY,official

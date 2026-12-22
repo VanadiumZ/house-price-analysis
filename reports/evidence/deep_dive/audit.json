@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "base_run": "2203eec3bd339868a5d1",
+  "audited_estimates": {
+    "sensitivity": 448,
+    "same_sample_tradeoff": 8,
+    "dispersion": 4,
+    "text": 44
+  },
+  "old_structural_anchors_verified": 32,
+  "old_text_anchors_verified": 4,
+  "new_classifier_attempts": 39,
+  "model_group_diagnostics": 10,
+  "figures": 15
+}

@@ -1,0 +1,11 @@
+topic,model,host_scale,validation_N,true_positive,false_positive,true_negative,false_negative
+warmth_hospitality,balanced word+char linear SVM,P,65,3,2,60,0
+warmth_hospitality,balanced word+char linear SVM,S,53,4,1,43,5
+personal_communication,balanced word+char linear SVM,P,65,19,6,36,4
+personal_communication,balanced word+char linear SVM,S,53,17,5,26,5
+positive_value,balanced word+char linear SVM,P,65,8,0,55,2
+positive_value,balanced word+char linear SVM,S,53,5,0,43,5
+noise,balanced word+char logistic,P,65,5,1,55,4
+noise,balanced word+char logistic,S,53,3,1,47,2
+maintenance_issue,balanced word+char linear SVM,P,65,16,5,41,3
+maintenance_issue,balanced word+char linear SVM,S,53,7,0,44,2

@@ -6,6 +6,21 @@
 
 [实验与局限](docs/experiments.md) · [待办清单](TODO.md) · [成员 A 报告](reports/latex/member_A/report_A.pdf) · [成员 B 报告](reports/latex/member_B/report_B.pdf)
 
+## 同事接手指南
+
+**只读结果或复核表格时，直接打开下列文件即可，无需下载原始数据。** [公开资料目录](reports/evidence/) 约 4.6 MB，保留汇总数据、图表和运行记录。下表前三行使用主运行 `5756c6c846da46642f21`。
+
+| 想核对的问题 | 从这里开始 |
+|---|---|
+| 样本如何从 179,679 条筛到 83,756 条？ | [样本流](reports/evidence/5756c6c846da46642f21/e0/sample_flow.csv) · [字段缺失](reports/evidence/5756c6c846da46642f21/e0/quality_report.csv) · [分组覆盖率](reports/evidence/5756c6c846da46642f21/e0/outcome_availability.csv) |
+| 各城模型得出了什么结果？ | [共享摘要](reports/evidence/5756c6c846da46642f21/shared_report.md) · [A 中间报告](reports/evidence/5756c6c846da46642f21/member_A/report.md) · [B 中间报告](reports/evidence/5756c6c846da46642f21/member_B/report.md) · [跨城比较](reports/evidence/5756c6c846da46642f21/cross_city.csv) |
+| 哪些估计失败了，如何复核？ | [63 项失败明细](reports/evidence/5756c6c846da46642f21/model_failures.json) · [运行配置和产物哈希](reports/evidence/5756c6c846da46642f21/run_manifest.json) · [原运行复算记录](reports/evidence/5756c6c846da46642f21/qa.json) |
+| 换口径后结论是否稳定？ | [深度分析与图表](reports/shared/深度分析与图表.md) · [文献检索与方法复验](reports/shared/文献检索与方法复验.md) |
+
+主运行下的 [曼谷](reports/evidence/5756c6c846da46642f21/bangkok/)、[伦敦](reports/evidence/5756c6c846da46642f21/london/)、[悉尼](reports/evidence/5756c6c846da46642f21/sydney/) 和 [东京](reports/evidence/5756c6c846da46642f21/tokyo/) 目录各有房源与房东占比、平衡诊断、分位数和情景表。深度分析引用[早期四城运行](reports/evidence/2203eec3bd339868a5d1/)，悉尼英文评论的代理标注仅供探索，仍需独立人工验证。
+
+如需重跑，请先对照[四城来源清单和 SHA-256](reports/evidence/source_manifest.json) 核验本地快照，再按下文操作。主运行只建模房源数据，E0 审计也统计了评论覆盖。公开副本只含选定产物，运行清单记录的是完整本地目录。原始文件、逐条记录、私有样本键、标注与密钥均留在本地。参见[中间实验删减建议与依赖](docs/experiment-retention.md)。
+
 ## 四城结果
 
 179,679 条房源中，83,756 条为最短入住要求 1–3 晚的整套房源。按同城可见房源数划分 S（1 套）、M（2–4 套）、P（至少 5 套）。该指标无法识别产权或公司身份，也无法确认具体日期可订。

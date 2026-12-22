@@ -1,0 +1,5 @@
+stage,N_listings,N_hosts,N_S,N_M,N_P,N_unknown
+main,12257,5586,4051,2203,6003,0
+complete_host_capacity,12257,5586,4051,2203,6003,0
+exact_strata,10054,4519,4051,0,6003,0
+propensity_support,9618,4198,3731,0,5887,0

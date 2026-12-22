@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "reports/literature_extension/structured/run_manifest.json": "8b4971da8c2baa7d1a0ef48531f8ea0fca89f59b2e93381b5a3fda70bab46f0d",
+    "reports/literature_extension/text/run_manifest.json": "146b8d4c110066c539c6e1ea7b7c3ad2141575e427f2c2de5ead3d3f318054c1"
+  },
+  "script_sha256": "2dfab39f9120e44895e28947933bc540f5e4b33626345118a14d5480f7100c33",
+  "artifacts": {
+    "gap_decomposition.png": "ee5f7b8db7ada8713781a737aa90bfe85e305260e3872967e3310727cc045788",
+    "rating_observation.png": "76329cc52bbe4739a57b0abd3df54086c6f8c2d9587079c80257236d6cc7d88e",
+    "review_vocabulary.png": "825d4f8e863a38e23945affc803e8eed2ab82ddabc9e7327b44afbf77068606a",
+    "scale_bands.png": "400e0ebbb228552a3cec413f38764729936a941ca8ee0abbd8c204414298a273"
+  }
+}

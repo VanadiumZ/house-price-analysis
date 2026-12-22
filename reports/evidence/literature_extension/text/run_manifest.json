@@ -1,0 +1,26 @@
+{
+  "source_run": "171e72c3708d8d68fb17",
+  "e6_run": "e0013ab707f9564c9819",
+  "vocabulary_source": "fixed project adaptation",
+  "token_stemming": "NLTK English Snowball",
+  "category_stem_counts": {
+    "social": 16,
+    "conduct": 19,
+    "property": 18,
+    "location": 17
+  },
+  "input_hashes": {
+    "reports/runs/171e72c3708d8d68fb17/run_manifest.json": "60055a1e20e1c2069b537f298341bed20edb15f04e478ab4e395a1f2fc23192c",
+    "config/analysis.yml": "c726a78055d71098b861755e6d9fd4f6ed5387d11d85160e8d2e1b1212f6fb35",
+    "reports/runs/171e72c3708d8d68fb17/nlp/sydney/e0013ab707f9564c9819/run_manifest.json": "27d106fa003415870b55048b4e392a111bc921850b90a7506c54267cc5f003f5",
+    "data/interim/171e72c3708d8d68fb17/sydney/agent_annotation/reconciled.csv": "36b96cdc5c39166fca2ec72feda19f72800d2056dbdd2936a03b78f4cab22ec9",
+    "data/interim/171e72c3708d8d68fb17/sydney/annotation_index_private.csv": "6a23b256a56fa5844b21f50ded76616ac7a0b0d2695cd508eb08e167386094dc",
+    "data/interim/171e72c3708d8d68fb17/sydney/holdout_e0013ab707f9564c9819_private.csv": "c1ec403e92f5dd2bd5bfc4aa7c08c8716a7ce1a1c1b8e8018928ef569ad7dc93"
+  },
+  "script_sha256": "0ab764675b3a8177111ffb7999c75e468a67e9ef1dc90e075b9e922a3d3fdaf7",
+  "artifacts": {
+    "vocabulary_coverage.csv": "8c595a1326b168fee4d1d84f9d93354e6db6e3bd3ea796e05f5098a3071491db",
+    "vocabulary_effects.csv": "1b6e8bdf8d49d44466d278f8a94bd8da7fea3ca5508cffd885773d931e3c685b",
+    "vocabulary_validation.csv": "1a435e88f06893fac6c04f6fe1abe1bff35b9da01c17f2dcdc485115dddfe3e6"
+  }
+}

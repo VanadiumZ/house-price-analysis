@@ -1,0 +1,9 @@
+scenario,group,weight_price_local,weight_review_scores_cleanliness,weight_review_scores_communication,N_candidates,N_frontier,winner_share_sum,N_strata
+budget,P,0.6,0.2,0.2,4695,469,129.0,226
+budget,S,0.6,0.2,0.2,701,236,97.0,226
+cleanliness,P,0.2,0.6,0.2,4695,469,115.0,226
+cleanliness,S,0.2,0.6,0.2,701,236,111.0,226
+communication,P,0.2,0.2,0.6,4695,469,124.5,226
+communication,S,0.2,0.2,0.6,701,236,101.5,226
+equal,P,0.3333333333333333,0.3333333333333333,0.3333333333333333,4695,469,119.0,226
+equal,S,0.3333333333333333,0.3333333333333333,0.3333333333333333,701,236,107.0,226

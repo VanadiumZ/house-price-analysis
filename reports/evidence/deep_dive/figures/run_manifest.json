@@ -1,0 +1,27 @@
+{
+  "base_run": "2203eec3bd339868a5d1",
+  "inputs": {
+    "reports/deep_dive/structured/run_manifest.json": "800eba31ff4ccf997992886303208954ccac49bb95d88b0c4eff9f484eed2dc9",
+    "reports/deep_dive/text/run_manifest.json": "ddb602fef71b565987220e322f3498b2b15aa724954c9bd973fe3df8352618c8",
+    "reports/runs/2203eec3bd339868a5d1/run_manifest.json": "69aa830019e03f83347ae6f478cb8d50ea46e12d7534ca4893534e161fb0c04c"
+  },
+  "script_sha256": "6bc214d7beebf8fb3d8bc4135a3b82c53a451e737b863791f6596e88e2de0d80",
+  "artifacts": {
+    "A1_price_models.png": "db88a6996345111353cc2774b6b96a41261dbd274017768417c24edd97a19520",
+    "A2_price_quantiles.png": "c9af59860bb900058e35449234f4913d110f78f2dd56ed5a90c637369fa50100",
+    "A3_value_communication.png": "dc75463d1b9a7105f95dcaa666f432a1a5e027e1e4f606794c7e6704c9841cb2",
+    "A4_sensitivity.png": "6f3eac7334b8b7d8409ef36407d1a48170710b71c095b8e7c32d33595903b197",
+    "A5_positive_text.png": "942953b09ab1c987ae530a228d7016722ea98c9266dbbc6afe11578a59f6ff38",
+    "B1_service_ratings.png": "7e21349e283cfc740c8e798e3752132207fe0cb7637857948c8b3ebd3dfb5c8f",
+    "B2_low_score_tail.png": "a365978efe72210ffd8e1ff3269d73c9a66e157b46a14fa526d92a14a344ff85",
+    "B3_score_dispersion.png": "ffc34129e8500672f8d21f6aeff851efe6fac2c41dbcae9a45ac96e2d4ed9323",
+    "B4_sensitivity.png": "72b05613bec6a395773ed37d931c1f771c70ba729becc86024547fc43e247e8b",
+    "B5_negative_text.png": "7a195327fab17bfd82cf1d47a239c0cc140daed19d65ca159ab5f1595d3541eb",
+    "figure_reference.csv": "eb0cf59c897a833e989e2b4f27a5de1b35db99eaa69f550e32fa7edbee795894",
+    "shared_prediction.png": "0dfdd12ae526f61ffad2cff8d15ca5a6f8b4d7c51bb7e50782d33bc0f6f554c0",
+    "shared_subgroups.png": "34d71b6dba2bc8e2279bf13928c83982b10110e65c6fec1718e37761a3b68c76",
+    "shared_tradeoff.png": "99415bc10afe07efafac6414526611139f0ae894ba7f19963770a5e164231ab7",
+    "shared_traveller_scenarios.png": "aa20b7ba83a6e8190e03e61b6b3966cce94dc34faf338491bb2720dcc6ce0590",
+    "text_validation.png": "12863b50fa8664bb0b299c4a07bb4d6412b06bed00c5db843308d9c2a9f52539"
+  }
+}
